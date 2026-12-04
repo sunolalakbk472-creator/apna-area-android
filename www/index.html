@@ -1,1 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="YkgurFV6ZoPvIE2OyG7nNVxEQWh4gV9j0FAOU_d3C5k" />
+<meta charset="utf-8"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1554d8">
+<meta name="description" content="Discover nearby shops and businesses, local services, used items, homes and plots on ApnaArea. Explore local listings and contact sellers and service providers directly.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ApnaArea | Nearby Shops, Local Services, Used Items & Property">
+<meta property="og:description" content="Discover nearby shops and businesses, local services, used items, homes and plots on ApnaArea. Explore local listings and contact sellers and service providers directly.">
+<meta property="og:url" content="https://jade-empanada-dd06ac.netlify.app/">
+<link rel="canonical" href="https://jade-empanada-dd06ac.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<title>ApnaArea | Nearby Shops, Local Services, Used Items & Property</title>
+<style>
 
+:root{--b:#1554d8;--b2:#0879ed;--navy:#102d70;--green:#159447;--ink:#17243b;--muted:#68778d;--line:#dce7f3;--bg:#f3f7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.btn{padding:12px 17px;border-radius:13px;font-weight:800}.blue{background:var(--b);color:white}.white{background:white;color:#1247b8}.green{background:var(--green);color:white}.outline{background:white;border:1px solid var(--line);color:var(--b)}
+header{position:relative;background:linear-gradient(115deg,#083bbd,#087ce9);color:white;padding:20px 16px 34px;border-radius:0 0 32px 32px}.head{position:relative;max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:220px;padding-right:64px}.logo{width:74px;height:74px}.brandname{font-size:clamp(28px,5vw,40px);font-weight:900}.tag{font-weight:bold;color:#d8ecff;font-size:13px;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.menu-wrap{position:absolute;top:4px;right:2px;margin:0;z-index:30}.menu-toggle{width:48px;height:44px;border:2px solid #ffffffa8;border-radius:12px;background:#fff;color:#1247b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 12px #062b7a30}.menu-toggle span{display:block;width:23px;height:3px;border-radius:3px;background:#1247b8}.site-menu{display:none;position:absolute;right:0;top:54px;width:min(310px,calc(100vw - 30px));max-height:75vh;overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:9px;box-shadow:0 16px 38px #102d7040;z-index:20}.site-menu.open{display:block}.site-menu button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px 13px;border:0;border-radius:10px;background:#fff;color:#163d83;font-weight:800;font-size:15px}.site-menu button:active,.site-menu button:hover{background:#edf5ff}.site-menu .menu-divider{height:1px;background:#e4ebf5;margin:5px 3px}
+main{max-width:1150px;margin:22px auto;padding:0 15px 35px}.locations{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;background:linear-gradient(120deg,#e6f1ff,#e4f8ed);padding:17px;border:2px solid #c9def8;border-radius:19px;box-shadow:0 10px 30px #123b7010}.location-title{grid-column:1/-1;color:#123f9a;font-size:20px;font-weight:900;margin:0 0 2px}.locations select{background:#fff;border:2px solid #b8d2f4;font-weight:700;min-height:48px}
+label{display:block;font-size:13px;font-weight:800;color:#38516e;margin:0 0 7px}input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbdcf0;border-radius:12px;background:#fbfdff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--b)}
+.search{display:flex;gap:9px;margin:18px 0}.search input{flex:1;background:white;padding:15px;border:2px solid #d4e5fa;border-radius:15px}
+section{margin:25px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}h2{color:var(--navy);font-size:23px;margin:0}.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 10px}.cat{background:transparent;border:0;padding:4px 2px;text-align:center;font-weight:800;color:#1c3761;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-width:0;font-size:12px}.ico{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;margin:0 auto;background:var(--tint);font-size:32px;border:2px solid #d9e7f7;box-shadow:0 3px 9px #102d7010}.cat:active .ico,.cat:hover .ico{border-color:var(--b);transform:translateY(-2px)}
+ 
+.main-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.main-category{border:1px solid #dce7f6;border-radius:14px;padding:12px 5px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#17365f;font-size:12px;font-weight:800;box-shadow:0 3px 10px #123b7009}
+.main-category span{font-size:25px;line-height:1.1}.main-services{background:#eaf3ff}.main-shops{background:#e9f8ee}.main-used{background:#fff4df}.main-property{background:#eaf8fa}
+.category-accordion{display:grid;gap:8px}
+.category-row{border:1px solid #dce7f6;border-radius:13px;background:#fff;overflow:hidden}
+.category-row-head{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;background:#fff;color:#17365f;text-align:left;border:0;min-height:54px}
+.row-icon{font-size:22px;flex:none}.row-title{font-size:13px;font-weight:850;white-space:nowrap}.row-count{font-size:10px;color:#70809a;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-arrow{font-size:30px;line-height:1;font-weight:900;color:#1755a6;transition:transform .2s;flex:none;margin-left:auto;margin-right:5px;display:inline-flex;align-items:center;justify-content:center;width:28px}
+.category-row-head[aria-expanded="true"] .row-arrow{transform:rotate(90deg)}
+.category-row-content{padding:10px 8px 13px;border-top:1px solid #edf2f8;background:#f7faff}
+.category-row-content .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.category-row-content .cat{font-size:10px;gap:5px}
+.category-row-content .ico{width:48px;height:48px;font-size:24px}
+@media(max-width:380px){.main-category{font-size:10px;padding:10px 3px}.row-count{display:none}.category-row-content .ico{width:43px;height:43px;font-size:22px}}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:13px}.promo{padding:20px;border-radius:20px;min-height:145px}.promo h3{font-size:22px;margin:0 0 8px}.promo p{line-height:1.5;margin:0 0 14px}.buy{background:linear-gradient(130deg,#fff2c8,#ffe08a);color:#634600}.shops{background:linear-gradient(130deg,#dff8e9,#a9ebc2);color:#075b2a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:10px 14px;border-radius:12px;background:#e7f1ff;color:#174a9d;font-weight:700}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.listing{display:flex;background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 10px 28px #123b7010;min-height:145px}.art{width:105px;flex:none;display:grid;place-items:center;font-size:40px;background:linear-gradient(140deg,#e2f1ff,#c9e4ff);overflow:hidden}.art img{width:100%;height:100%;object-fit:cover}.body{padding:13px;min-width:0}.body h3{margin:7px 0;color:#153d87;font-size:17px}.body p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.4}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e7f8ed;color:#087337;font-size:11px;font-weight:800}.small{display:inline-block;padding:8px 10px;border-radius:9px;background:#edf4ff;color:#164ba8;font-weight:800;font-size:12px;margin:7px 5px 0 0}.empty{grid-column:1/-1;padding:25px;text-align:center;background:white;border:1px dashed #b9cce2;border-radius:16px;color:var(--muted)}
+.page{display:none;background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 30px #123b7010;min-height:360px}.page h2{margin:8px 0 16px}.back{margin-bottom:17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.field{margin:8px 0}.notice{background:#fff7df;border:1px solid #f4df9b;color:#735300;padding:13px;border-radius:13px;line-height:1.5;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#edf5ff;padding:15px;border-radius:13px}.stat strong{display:block;font-size:25px;color:#124ab4}.adminrow{padding:13px;border:1px solid var(--line);border-radius:13px;margin:9px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.adminrow p{margin:4px 0;color:var(--muted);font-size:13px}.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 24px}.admin-menu button{background:#edf5ff;color:#16469b;border:1px solid #cbdcf0;border-radius:10px;padding:11px 9px;text-align:left;font-weight:800;font-size:13px}.admin-menu button:active{background:#d9eaff}.admin-block{scroll-margin-top:12px;padding-top:8px;border-top:1px solid var(--line);margin-top:22px}.admin-block h3{color:var(--navy);margin:8px 0 12px;font-size:19px}.admin-placeholder{background:#f7faff;border:1px dashed #b9cce2;border-radius:12px;padding:14px;color:var(--muted);font-size:13px;line-height:1.5}@media(min-width:720px){.admin-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer{background:var(--navy);color:white;text-align:center;padding:28px 15px}footer h2{color:white}footer p{color:#d7e6ff}
+.modal{display:none;position:fixed;inset:0;background:#061632b8;z-index:9;padding:16px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{width:min(500px,100%);background:white;border-radius:21px;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{padding:8px 12px;border-radius:9px;background:#edf3fc}.image-preview{display:none;max-width:180px;max-height:130px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid var(--line)}.location-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.message{font-size:13px;color:#174da9;line-height:1.5;min-height:18px}.hide{display:none!important}
+@media(min-width:720px){.grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:18px 12px}.ico{width:76px;height:76px;font-size:36px}}@media(max-width:650px){.head{padding-right:0}.brand{padding-right:64px}.menu-wrap{top:4px;right:0}.locations{grid-template-columns:1fr}.panels{grid-template-columns:1fr}.results{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.brand{min-width:0}.logo{width:60px;height:60px}.actions{width:100%}.actions button{flex:1}.stats{grid-template-columns:1fr 1fr}.art{width:90px}}
+
+/* Additional styles only for newly added features; original live-site theme retained. */
+.site-menu button:active,.site-menu button:hover {background:#edf5ff}
+.locations input[type=search] {background:#fff;border:2px solid #b8d2f4;font-weight:700;min-height:48px;width:100%}
+.location-native-select {display:none!important}
+.cat:active .ico,.cat:hover .ico {border-color:var(--b);transform:translateY(-2px)}
+.service-photo-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.service-photo-card {position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #dce8f8;border-radius:14px;background:#fff;box-shadow:0 5px 14px #153d8710;text-align:left;padding:0;color:#173f83;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.service-photo-card:active {transform:scale(.98)}
+.service-photo-card img {width:100%;height:78px;display:block;object-fit:cover;background:#e7f1ff}
+.service-photo-card span {display:block;padding:7px 9px 8px;font-size:13px;font-weight:800;line-height:1.15}
+.service-photo-card small {display:block;margin-top:3px;color:#75839a;font-size:10px;font-weight:600}
+.service-photo-card:focus-visible {outline:3px solid #2874d0;outline-offset:2px}
+@media (min-width:600px) {.service-photo-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-photo-card img {height:92px}}
+.account-chip {display:inline-flex;align-items:center;gap:9px;max-width:260px;padding:6px 11px 6px 7px;border-radius:999px;background:#fff;color:#17345f;border:1px solid #dce7f3;text-align:left}
+.account-chip .account-avatar {width:36px;height:36px;border-radius:50%;object-fit:cover;background:#dce7f3;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#1554d8;flex:none}
+.account-chip .account-meta {display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.account-chip .account-name {font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-chip .account-email {font-size:11px;color:#68778d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+@media (max-width:600px) {.account-chip {max-width:190px}
+.account-chip .account-email {max-width:125px}}
+.profile-hero {display:grid;grid-template-columns:1fr;gap:14px;margin:10px 0 18px}
+.profile-cover {width:100%;height:clamp(210px,48vw,390px);object-fit:cover;border-radius:18px;background:#eaf2ff}
+.profile-title-row {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.profile-title-row h2 {font-size:clamp(23px,4vw,32px);margin:0 0 6px}
+.profile-sub {color:var(--muted);line-height:1.5}
+.profile-rating {background:#fff8e6;border:1px solid #f3dfaa;border-radius:14px;padding:10px 13px;font-weight:800;color:#805400}
+.profile-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.profile-fact {background:#f4f8ff;border:1px solid #e0eafa;border-radius:13px;padding:11px;font-size:13px;line-height:1.5}
+.profile-section {margin:18px 0;padding:15px;border:1px solid #e2ebf6;border-radius:16px;background:#fff}
+.profile-section h3 {margin:0 0 11px;color:#143d88}
+.profile-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.profile-gallery img {width:100%;height:105px;object-fit:cover;border-radius:11px;background:#edf3fb}
+.profile-actions {display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.profile-actions a {flex:1;text-align:center;min-width:125px;text-decoration:none}
+.profile-verified {display:inline-block;background:#e7f8ed;color:#087337;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
+.listing .body {flex:1}
+.listing .body .small {cursor:pointer}
+.listing .body .listing-price {font-weight:900;color:#0c4ab8;font-size:16px}
+.form-help-card {background:#f1f7ff;border:1px solid #dce9fa;border-radius:13px;padding:12px;margin:8px 0;color:#36516f;font-size:13px;line-height:1.5}
+@media (max-width:520px) {.profile-facts {grid-template-columns:1fr 1fr}
+.profile-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-gallery img {height:115px}}
+.home-shortcuts {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 22px}
+.home-shortcut {min-height:104px;display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:15px 16px;background:#fff;border:1.5px solid #cbdcf5;border-radius:28px;color:#102d70;font-size:clamp(16px,3.7vw,22px);font-weight:900;box-shadow:0 8px 20px #1554d81a;text-align:left}
+.home-shortcut:active {transform:translateY(1px);box-shadow:0 4px 12px #1554d81a}
+.email-initial {width:66px;height:66px;min-width:66px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0879ed,#123fc3);color:#fff;font-size:34px;font-weight:900;box-shadow:inset 0 2px 5px #ffffff55,0 4px 12px #1554d833}
+.shortcut-icon {width:66px;height:66px;min-width:66px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#edf5ff);font-size:39px}
+.home-shortcut-label {line-height:1.15;display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-email {font-size:10px;font-weight:600;opacity:.78;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-profile-photo {width:66px;height:66px;min-width:66px;border-radius:50%;object-fit:cover;border:2px solid #dbe8ff}
+.home-shortcut-arrow {margin-left:auto;font-size:30px;color:#102d70}
+.account-chip .account-meta,.account-chip .account-name,.account-chip .account-email {display:none!important}
+#loginOpen.account-chip {padding:15px 16px}
+@media (max-width:430px) {.home-shortcuts {gap:9px}
+.home-shortcut {min-height:88px;padding:11px 9px;gap:8px;border-radius:22px;font-size:16px}
+.email-initial,.shortcut-icon {width:54px;height:54px;min-width:54px;font-size:29px}
+.header-profile-photo {width:54px;height:54px;min-width:54px}
+.shortcut-icon {font-size:32px}
+.home-shortcut-arrow {font-size:24px}}
+.profile-email-card {display:flex;align-items:center;gap:14px;padding:20px;background:#f5f8ff;border:1px solid #dce8fb;border-radius:18px;margin:12px 0 18px}
+.profile-email-card .email-initial {width:58px;height:58px;min-width:58px;font-size:29px}
+.profile-email-text {font-size:16px;font-weight:800;color:#173b83;overflow-wrap:anywhere}
+.service-photo-card>span {display:block;background:linear-gradient(105deg,#1247a5 0%,#176bd0 55%,#238bdc 100%);color:#fff!important;text-align:center;border-radius:0 0 11px 11px;padding:10px 7px!important;min-height:38px;font-size:13px;font-weight:900;line-height:1.2;letter-spacing:.1px;}
+.service-photo-card>span {border-radius:0 0 17px 17px;padding:11px 10px 12px!important;font-size:15px;}
+.service-photo-card small {color:#dcecff!important;font-size:11px;font-weight:650;}
+.service-photo-card {background:#111!important;border:1px solid #111!important;overflow:hidden!important;}
+.service-photo-card>span {
+  display:block!important;width:100%!important;max-width:100%!important;align-self:stretch!important;
+  box-sizing:border-box!important;margin:0!important;background:#111!important;color:#fff!important;
+  text-align:center!important;border:0!important;border-radius:0 0 13px 13px!important;
+  padding:9px 7px 10px!important;min-height:36px!important;font-weight:900!important;
+}
+.service-photo-card {padding:0!important;align-items:stretch!important;}
+.service-photo-card img {display:block!important;width:100%!important;max-width:100%!important;object-fit:cover!important;background:#111!important;}
+.service-photo-card small {color:#fff!important;opacity:.88!important;}
+@media (max-width:380px) {.service-photo-card>span {font-size:12px!important;padding:8px 5px!important}}
+.locations input[type=search] {background:#f8f8f8!important;border:1.5px solid #c8c8c8!important;color:#222!important}
+#searchBtn {background:#1769c2!important;color:#fff!important;border:0!important;box-shadow:0 3px 8px #1769c233!important}
+#searchBtn:active {background:#1258a7!important}
+
+/* Apna Area header photo placement requested by user */
+header{
+  background-color:#183d50;
+  background-image:linear-gradient(110deg,rgba(8,25,38,.30),rgba(12,39,52,.16)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=95");
+  background-size:cover;
+  background-position:center 52%;
+}
+/* Four equal main-category cards: large image above, label below */
+.main-category-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  align-items:stretch;
+}
+.main-category{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:8px 8px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+}
+.main-category img{
+  display:block;
+  width:100%;
+  max-width:150px;
+  height:clamp(68px, 15vw, 125px);
+  flex:0 0 auto;
+  object-fit:cover;
+  object-position:center;
+  border-radius:12px;
+}
+.main-category b{
+  display:flex;
+  width:100%;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  line-height:1.2;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+@media(max-width:380px){
+ .main-category-grid{gap:6px}
+ .main-category{padding:8px 4px 10px}
+ .main-category img{height:clamp(76px,20vw,100px)}
+ .main-category b{font-size:12px;min-height:34px}
+}
+/* Brand and settings labels use the requested gold accent. */
+.brandname{color:#f5c34d!important;letter-spacing:.25px;font-family:Arial,sans-serif;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.28)}
+.brand-apna,.brand-area{color:#f5c34d!important}
+.global-tools label{color:#c99a27!important;font-weight:900!important}
+.aa-photo-thumbs{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.aa-photo-thumb{width:82px;text-align:center}.aa-photo-thumb img{width:82px;height:78px;object-fit:cover;border-radius:9px;border:1px solid #aaa;display:block}.aa-photo-thumb small{display:block;font-size:11px;margin-top:3px}</style>
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ApnaArea",
+  "alternateName": "Apna Area",
+  "url": "https://jade-empanada-dd06ac.netlify.app/",
+  "description": "A local marketplace to discover shops, businesses, services, used items and property, and contact sellers directly."
+}
+</script>
+
+</head>
+<body>
+<header><div class="head"><div class="brand">
+<svg class="logo" viewBox="0 0 100 100" aria-label="Apna Area home logo"><defs><linearGradient id="brandRoof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#ffb72e"/></linearGradient><linearGradient id="brandHome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c8f4ff"/></linearGradient></defs><path d="M8 47 50 10 92 47" fill="none" stroke="url(#brandRoof)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 44v43h62V44L50 19Z" fill="url(#brandHome)"/><path d="M41 87V58h18v29" fill="#0879ed"/><rect x="27" y="51" width="10" height="10" rx="2" fill="#0879ed"/><rect x="64" y="51" width="10" height="10" rx="2" fill="#0879ed"/><path d="M12 94q38 10 76 0" fill="none" stroke="#75e6ff" stroke-width="5" stroke-linecap="round"/></svg>
+<div><div class="brandname"><span class="brand-apna">Apna</span><span class="brand-area">Area</span></div><div class="tag">YOUR LOCAL WORLD • ALL IN ONE PLACE</div></div></div>
+<div class="menu-wrap">
+<button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+<nav class="site-menu" id="siteMenu" aria-label="Main navigation">
+<button type="button" data-site-nav="home">🏠 Home</button>
+<button type="button" data-site-nav="search">🔍 Search</button>
+<button type="button" data-site-nav="businesses">🏪 Businesses</button>
+<button type="button" data-site-nav="services">🛠️ Services</button>
+<button type="button" data-site-nav="buy">🛍️ Used Items</button>
+<button type="button" data-site-nav="account">👤 My Account</button>
+<button type="button" data-site-nav="add">➕ Add Listing</button>
+<button type="button" data-site-nav="support">💬 Support</button>
+<div class="menu-divider"></div>
+<button type="button" data-site-nav="guide">📘 How to Use Apna Area</button>
+<button type="button" data-static="about">ℹ️ About Us</button>
+<button type="button" data-static="contact">📞 Contact Us</button>
+<button type="button" data-static="privacy">🔒 Privacy Policy</button>
+<button type="button" data-static="terms">📜 Terms & Conditions</button>
+<button type="button" id="menuLoginLogout">🚪 Login / Logout</button>
+</nav></div></div></header>
+<main>
+<div class="home-shortcuts" aria-label="Account actions">
+<button type="button" class="home-shortcut" id="loginOpen" title="My Profile"><span class="email-initial" id="headerEmailInitial">?</span><span class="home-shortcut-label">My Profile</span><span class="home-shortcut-arrow">›</span></button>
+<button type="button" class="home-shortcut" id="sellerOpen" title="Add Listing"><span class="shortcut-icon">🏪</span><span class="home-shortcut-label">Add Listing</span><span class="home-shortcut-arrow">›</span></button>
+<button type="button" class="btn white hide" id="adminOpen">Admin Panel</button>
+</div>
+<div id="home">
+<div class="locations">
+<div class="location-title">📍 Select Your Location</div>
+<div><label>🌍 Country</label><input id="countrySearch" type="search" list="countryOptions" placeholder="Search country..." autocomplete="off"><datalist id="countryOptions"></datalist><select id="country" class="location-native-select" aria-hidden="true" tabindex="-1"><option value="">Select Country</option></select></div>
+<div><label>📍 State / Province</label><input id="stateSearch" type="search" list="stateOptions" placeholder="Search state / province..." autocomplete="off"><datalist id="stateOptions"></datalist><select id="state" class="location-native-select" aria-hidden="true" tabindex="-1" disabled><option value="">Select State</option></select></div>
+<div><label>🏙️ City / Area</label><input id="citySearch" type="search" list="cityOptions" placeholder="Search city / area..." autocomplete="off"><datalist id="cityOptions"></datalist><select id="city" class="location-native-select" aria-hidden="true" tabindex="-1" disabled><option value="">Select City</option></select></div></div>
+<div class="search"><input id="query" placeholder="Search shops, products, services..."><button class="btn blue" id="searchBtn">Search</button></div>
+<section class="browse-section">
+<div class="sectionhead"><h2>Explore Apna Area</h2><span class="hint">Choose a main category</span></div>
+<div class="main-category-grid" id="mainCategories">
+<button type="button" class="main-category main-services" data-group="services"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Skilled local service professionals at work" loading="lazy"><b>Services</b></button>
+<button type="button" class="main-category main-shops" data-group="shops"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Modern retail shop interior" loading="lazy"><b>Shops &amp; Businesses</b></button>
+<button type="button" class="main-category main-used" data-group="used"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Used car for sale" loading="lazy"><b>Used Items</b></button>
+<button type="button" class="main-category main-property" data-group="property"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Beautiful modern house" loading="lazy"><b>Property</b></button>
+</div>
+<div class="category-accordion" id="categoryAccordion">
+<div class="category-row"><button class="category-row-head" type="button" data-toggle-group="services" aria-expanded="true"><span class="row-icon">🛠️</span><span class="row-title">Services</span><span class="row-count">Repairs, home help &amp; professionals</span><span class="row-arrow">›</span></button><div class="category-row-content" id="group-services"></div></div>
+<div class="category-row"><button class="category-row-head" type="button" data-toggle-group="shops" aria-expanded="true"><span class="row-icon">🏪</span><span class="row-title">Shops &amp; Businesses</span><span class="row-count">Restaurants, fashion, stores</span><span class="row-arrow">›</span></button><div class="category-row-content" id="group-shops"></div></div>
+<div class="category-row"><button class="category-row-head" type="button" data-toggle-group="used" aria-expanded="true"><span class="row-icon">🚗</span><span class="row-title">Used Items</span><span class="row-count">Mobiles, cars, appliances &amp; more</span><span class="row-arrow">›</span></button><div class="category-row-content" id="group-used"></div></div>
+<div class="category-row"><button class="category-row-head" type="button" data-toggle-group="property" aria-expanded="true"><span class="row-icon">🏡</span><span class="row-title">Property</span><span class="row-count">Homes, plots, flats &amp; land</span><span class="row-arrow">›</span></button><div class="category-row-content" id="group-property"></div></div>
+</div></section>
+<section><div class="sectionhead"><h2>Nearby Listings</h2><span class="hint" id="locText">Select your location</span></div><div class="results" id="homeResults"></div></section>
+<section><div class="sectionhead"><h2>Quick Services</h2><span class="hint">Find a professional</span></div><div class="service-photo-grid" id="services"></div></section>
+
+</div>
+<section class="page" id="resultsPage"><button class="btn blue back" data-home>← Back to Home</button><h2 id="resultTitle">Search Results</h2><p class="hint" id="resultLoc"></p><div class="results" id="resultCards"></div></section>
+<section class="page" id="sellerPage"><button class="btn blue back" data-home>← Back to Home</button><h2>Add Your Shop / Product / Service</h2><p class="hint">Sellers and service providers can publish their own listings directly. The Owner Admin can still manage, hide, or remove listings.</p><div class="notice">Sign in first. Your listing is connected to your account and becomes public after successful submission.</div>
+<form id="listingForm" novalidate><div class="formgrid">
+<div class="field"><label>Listing Type</label><select id="type"><option>Shop</option><option>Service</option><option>Product</option></select></div>
+<div class="field"><label>Category</label><select id="category"></select></div>
+<div class="field"><label id="nameLabel">Shop / Product / Service Name</label><input id="name" maxlength="80" required></div>
+<div class="field"><label id="phoneLabel">Contact Number</label><input id="phone" maxlength="15" inputmode="numeric" required></div>
+<div class="field full hide" id="priceField"><label>Product Price (₹)</label><input id="price" type="number" min="0" step="0.01" placeholder="Enter selling price"></div>
+<div class="field hide" id="ownerField"><label>Shop Owner Name</label><input id="ownerName" maxlength="80" placeholder="Owner full name"></div>
+<div class="field hide" id="shopAddressField"><label>Shop Full Address</label><input id="shopAddress" maxlength="250" placeholder="Shop number, street, landmark"></div>
+<div class="field hide" id="providerField"><label>Artisan / Service Provider Name</label><input id="providerName" maxlength="80" placeholder="Your full name"></div>
+<div class="field hide" id="serviceNameField"><label>Service Offered</label><input id="serviceName" maxlength="100" placeholder="e.g. Electrician, Plumber, Tailor"></div>
+<div class="field hide" id="serviceAddressField"><label>Work Address / Service Area</label><input id="serviceAddress" maxlength="250" placeholder="Address or areas you serve"></div>
+<div class="field full"><label>Description</label><textarea id="description" maxlength="500" rows="3" required></textarea></div>
+<div class="field"><label>Country</label><input id="lcountry" required></div><div class="field"><label>State / Province</label><input id="lstate" required></div>
+<div class="field"><label>City</label><input id="lcity" required></div><div class="field"><label>Area / Locality</label><input id="area" maxlength="80"></div>
+<div class="field full"><label>Full Address (you can type it yourself)</label><textarea id="listingAddress" maxlength="300" rows="2" placeholder="House/shop number, street, area, landmark, city"></textarea></div><div class="field full"><label>📍 Exact Location — Address + Map</label><input id="mapUrl" type="url" placeholder="Google Maps link (optional)"><div class="location-actions"><button class="btn outline" type="button" id="openListingMap">🗺️ Select Location on Map</button><button class="btn outline" type="button" id="useMyLocation">📍 Use Current Location</button><span class="hint" id="geoMsg">Type your address above or select the exact point on the map.</span></div><input type="hidden" id="listingLat"><input type="hidden" id="listingLng"></div>
+<div class="field full"><label id="photosLabel">Photos (up to 5 images, each max 5 MB)</label><div class="photo-pick-actions"><button class="btn outline" type="button" id="chooseListingGallery">🖼️ Choose from Gallery</button><button class="btn outline" type="button" id="takeListingPhoto">📷 Open Camera</button></div><input id="shopImage" class="file-source-input" type="file" accept="image/*" multiple><input id="shopCamera" class="file-source-input" type="file" accept="image/*" capture="environment"><p class="hint">Select one or more photos from your gallery, or take a new photo with the camera. Maximum 5 photos.</p><div id="imagePreview" class="hint"></div></div>
+<div class="field full"><label>WhatsApp Number (optional)</label><input id="whatsapp" maxlength="15" inputmode="numeric"></div></div>
+<button class="btn blue" type="submit">Publish Listing</button><p class="message" id="listingMsg"></p></form></section>
+<section class="page" id="profilePage"><button class="btn blue back" data-home>← Back to Home</button><h2>My Profile</h2><div id="profileInfo" class="profile-email-card"><span class="email-initial">?</span><span class="profile-email-text">Sign in to view your email.</span></div><div><div class="sectionhead"><h2>My Listings</h2><button class="btn outline" id="refreshMine">Refresh</button></div><div id="myListings"></div><p class="message" id="profileMsg"></p></div></section>
+<section class="page" id="editPage"><button class="btn blue back" data-home>← Back to Home</button><h2>Edit Your Listing</h2><form id="editForm"><input type="hidden" id="editId"><div class="formgrid"><div class="field"><label>Listing Type</label><select id="editType"><option>Shop</option><option>Service</option><option>UsedItem</option><option>Property</option></select></div><div class="field"><label>Category</label><select id="editCategory"></select></div><div class="field"><label>Name</label><input id="editName" required maxlength="80"></div><div class="field"><label>Phone</label><input id="editPhone" required maxlength="10"></div><div class="field full"><label>Description</label><textarea id="editDescription" required></textarea></div><div class="field"><label>Country</label><input id="editCountry" required></div><div class="field"><label>State</label><input id="editState" required></div><div class="field"><label>City</label><input id="editCity" required></div><div class="field"><label>Area</label><input id="editArea"></div><div class="field full"><label>Full Address (manual entry)</label><textarea id="editListingAddress" maxlength="300" rows="2" placeholder="House/shop number, street, area, landmark, city"></textarea></div><div class="field full"><label>Exact Map Location</label><input id="editMap" type="url" placeholder="Google Maps link (optional)"><div class="location-actions"><button class="btn outline" type="button" id="openEditMap">🗺️ Select Location on Map</button><button class="btn outline" type="button" id="editUseMyLocation">📍 Use Current Location</button><span id="editGeoMsg" class="hint">Enter address or choose a point on map.</span></div></div><div class="field"><label>WhatsApp</label><input id="editWhatsapp" maxlength="10"></div><div class="field full"><label>Replace / Add Photos (up to 5 total, each max 5 MB)</label><div class="photo-pick-actions"><button class="btn outline" type="button" id="chooseEditGallery">🖼️ Choose from Gallery</button><button class="btn outline" type="button" id="takeEditPhoto">📷 Open Camera</button></div><input id="editImage" class="file-source-input" type="file" accept="image/*" multiple><input id="editCamera" class="file-source-input" type="file" accept="image/*" capture="environment"><p class="hint">Select photos from your gallery or camera. Saving new photos will replace the existing photos.</p><div id="editImagePreview" class="hint"></div></div>
+<div class="field"><label>Product Price (local currency)</label><input id="editPrice" type="number" min="0" step="0.01"></div><div id="aaEditUsedFields" class="formgrid full hide"><div class="field"><label>Company / Brand</label><input id="editUsedBrand" maxlength="80"></div><div class="field"><label>Model</label><input id="editUsedModel" maxlength="80"></div><div class="field"><label>Purchase year / Year</label><input id="editUsedYear" type="number" min="1950" max="2099"></div><div class="field hide" id="editUsedKmField"><label>Driven (km)</label><input id="editUsedKm" type="number" min="0"></div><div class="field hide" id="editUsedProcessorField"><label>Processor</label><input id="editUsedProcessor" maxlength="80"></div><div class="field hide" id="editUsedRamField"><label>RAM</label><input id="editUsedRam" maxlength="30"></div><div class="field hide" id="editUsedStorageField"><label>Storage</label><input id="editUsedStorage" maxlength="40"></div><div class="field hide" id="editUsedEngineField"><label>Engine</label><input id="editUsedEngine" maxlength="50"></div><div class="field hide" id="editUsedCCField"><label>Engine CC</label><input id="editUsedCC" type="number" min="0"></div><div class="field hide" id="editUsedFuelField"><label>Fuel / Power</label><select id="editUsedFuel"><option value="">Select</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div><div class="field hide" id="editUsedTransmissionField"><label>Transmission</label><select id="editUsedTransmission"><option value="">Select</option><option>Manual</option><option>Automatic</option></select></div><div class="field" id="editUsedConditionField"><label>Condition</label><select id="editUsedCondition"><option value="">Select condition</option><option>Like New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs Repair</option></select></div></div><div id="aaEditPropertyFields" class="formgrid full hide"><div class="field"><label>Property size / area</label><input id="editPropertySize" type="number" min="0" step="0.01"></div><div class="field"><label>Unit</label><select id="editPropertyUnit"><option>Square Feet</option><option>Square Yard</option><option>Square Meter</option><option>Acre</option><option>Bigha</option><option>Hectare</option></select></div><div class="field"><label>Bedrooms</label><input id="editBedrooms" type="number" min="0"></div><div class="field"><label>Bathrooms</label><input id="editBathrooms" type="number" min="0"></div><div class="field"><label>Property type / land details</label><input id="editPropertyKind" maxlength="100"></div><div class="field"><label>Parking / extra details</label><input id="editPropertyExtraInfo" maxlength="250"></div></div><div class="field"><label>Owner / Provider Name</label><input id="editContactName" maxlength="80"></div><div class="field"><label>Service Offered</label><input id="editServiceName" maxlength="100"></div><div class="field full"><label>Shop / Service Address</label><input id="editBusinessAddress" maxlength="250"></div><div class="field"><label>Home service travel radius</label><select id="editServiceRadius"><option value="30">Within 30 km</option><option value="50">Within 50 km</option></select></div></div><button class="btn blue">Save Changes</button><p class="message" id="editMsg"></p></form></section>
+<section class="page" id="supportPage"><button class="btn blue back" data-home>← Back to Home</button><h2>Contact Apna Area Support</h2><p class="hint">Send us a message for help with your account or listing.</p><form id="supportForm"><div class="field"><label>Subject</label><input id="supportSubject" maxlength="100" required></div><div class="field"><label>Message</label><textarea id="supportMessage" maxlength="1500" rows="5" required></textarea></div><button class="btn blue" type="submit">Send Support Message</button><p id="supportMsg" class="message"></p></form></section>
+<section class="page" id="reportPage"><button class="btn blue back" data-home>← Back to Home</button><h2>Report / Complaint</h2><p class="hint">Report an incorrect listing or send a complaint to Apna Area.</p><form id="reportForm"><div class="field"><label>Reason</label><select id="reportReason"><option>Incorrect information</option><option>Fake listing</option><option>Fraud / Scam</option><option>Harassment</option><option>Other complaint</option></select></div><div class="field"><label>Listing ID (optional)</label><input id="reportListing"></div><div class="field"><label>Details</label><textarea id="reportDetails" required maxlength="1000"></textarea></div><button class="btn blue">Submit Report</button><p id="reportMsg" class="message"></p></form></section>
+<section class="page" id="guidePage"><button class="btn blue back" data-home>← Back to Home</button>
+<h2>📘 How to Use Apna Area</h2>
+<div class="notice"><b>Apna Area</b> Buying, selling, and communication take place directly between users. The website does not process online payments or deliveries.</div>
+<div class="admin-block"><h3>1. General User / Buyer</h3><ol><li>Select your country, state, and city on the Home page.</li><li>Choose one of the four main categories: Services, Shops & Businesses, Used Items, or Property.</li><li>Find what you need using Search or the subcategories below.</li><li>View approved listings, read the details, and contact the owner using the available Call or WhatsApp button.</li><li>Send a Report / Complaint about any incorrect or suspicious listing.</li></ol></div>
+<div class="admin-block"><h3>2. Artisan / Service Provider</h3><ol><li>Sign in to your account using Login / Register.</li><li>Tap + Add Listing and select Service under Listing Type.</li><li>Enter your name, service, phone number, service area, description, and up to 5 photos.</li><li>Tap Publish Listing.</li><li>Your service becomes visible to the public after successful submission. Customers can contact you by phone or WhatsApp; agree on the work and payment directly.</li></ol></div>
+<div class="admin-block"><h3>3. Shop Owner / Business</h3><ol><li>Sign in, tap + Add Listing, and select Shop.</li><li>Enter the shop name, owner name, phone number, address, city, map link, description, and up to 5 photos.</li><li>Publish your listing. Your shop information becomes visible to the public after successful submission.</li></ol></div>
+<div class="admin-block"><h3>4. Used Item Seller</h3><ol><li>Sign in and select Used Items under Add Listing.</li><li>Enter the item’s actual condition, price, description, contact details, and up to 5 photos.</li><li>After publishing, buyers can contact you directly.</li></ol></div>
+<div class="admin-block"><h3>5. House / Plot / Land Owner</h3><ol><li>Select Property under Add Listing and enter the property type, size, price, location, description, and up to 5 photos.</li><li>Do not publish ownership documents in a public listing. If verification is requested, provide them only through a secure private method.</li><li>After publishing, interested buyers can contact you directly.</li></ol><p class="hint">Note: A separate complete property submission form has not yet been verified in this HTML. It must be completed separately before being enabled.</p></div>
+<div class="admin-block"><h3>6. Your Listings and Account</h3><p>View your listings in My Profile. After making changes, a listing may need approval again. Never share your OTP, password, or sensitive documents with anyone.</p></div>
+</section>
+<section class="page" id="adminPage">
+<button class="btn blue back" data-home>← Back to Home</button>
+<h2>🔐 Apna Area Admin Panel</h2>
+<div class="notice">یہ Admin Panel صرف مالک کے مخصوص Google/Firebase اکاؤنٹ UID کے لیے دکھایا جاتا ہے۔ دوسرے صارفین کو Admin بٹن نظر نہیں آئے گا۔ اصل حفاظت کے لیے Firestore Security Rules میں بھی صرف اسی مالک UID کو انتظامی اجازت ہونی چاہیے۔</div>
+<div class="admin-block" id="admin-howto"><h3>📗 ایڈمن کے لیے استعمال کی رہنمائی</h3><ol><li>اپنے مقررہ مالک اکاؤنٹ سے Google یا فون کے ذریعے Login کریں۔</li><li>Admin Panel بٹن صرف اسی اکاؤنٹ پر ظاہر ہوگا؛ اسے کھول کر Dashboard میں Refresh دبائیں۔</li><li>نئی لسٹنگز/کاروبار/سروسز میں Pending ریکارڈ دیکھیں، تفصیل چیک کریں، پھر ہی Approve یا Reject کریں۔</li><li>شکایات میں ثبوت اور تفصیل دیکھ کر کارروائی کریں؛ غلط لسٹنگ حذف کرنے سے پہلے دوبارہ تصدیق کریں۔</li><li>Users، Locations، Notifications، Support اور دیگر حصوں میں صرف وہی کام کریں جن کے بٹن اور Firebase Rules حقیقتاً فعال ہوں۔</li><li>Logout کے بعد Admin Panel دوبارہ دستیاب نہیں ہونا چاہیے۔</li></ol><p class="hint"><b>اہم:</b> یہ رہنمائی ہے، تمام 21 مینو ماڈیول مکمل طور پر فعال ہونے کی ضمانت نہیں۔ Premium، Payments، Withdraw، Google Ads اور کچھ Settings کے لیے الگ backend/اکاؤنٹس اور قواعد درکار ہو سکتے ہیں۔</p></div>
+<nav class="admin-menu" aria-label="Admin Panel 21 Options">
+<button type="button" data-admin-go="adm-dashboard">1. Dashboard</button><button type="button" data-admin-go="adm-users">2. User Management</button><button type="button" data-admin-go="adm-business">3. Business Management</button><button type="button" data-admin-go="adm-services">4. Services Management</button><button type="button" data-admin-go="adm-products">5. Products Management</button><button type="button" data-admin-go="adm-categories">6. Categories Management</button><button type="button" data-admin-go="adm-reports">7. Reports & Complaints</button><button type="button" data-admin-go="adm-plans">8. Subscription & Premium Plans</button><button type="button" data-admin-go="adm-featured">9. Featured Listings</button><button type="button" data-admin-go="adm-income">10. Income Management</button><button type="button" data-admin-go="adm-withdraw">11. Withdraw Management</button><button type="button" data-admin-go="adm-payments">12. Payment Management</button><button type="button" data-admin-go="adm-location">13. Location Management</button><button type="button" data-admin-go="adm-notifications">14. Notifications Management</button><button type="button" data-admin-go="adm-support">15. Messages & Support</button><button type="button" data-admin-go="adm-settings">16. Website Settings</button><button type="button" data-admin-go="adm-security">17. Admin Security</button><button type="button" data-admin-go="adm-ads">18. Advertisement Management</button><button type="button" data-admin-go="adm-google-ads">19. Google Ads Approval & Control</button><button type="button" data-admin-go="adm-sub-approval">20. Subscription Approval</button><button type="button" data-admin-go="adm-feature-approval">21. Featured Listing Approval</button>
+</nav>
+
+<div class="sectionhead admin-block" id="adm-dashboard"><h2>1. Dashboard</h2><button class="btn outline" id="refreshAdmin">Refresh</button></div>
+<div class="stats">
+ <div class="stat"><strong id="totalUsers">—</strong>کل صارفین</div>
+ <div class="stat"><strong id="totalShops">—</strong>دکانیں</div>
+ <div class="stat"><strong id="totalServices">—</strong>سروسز</div>
+ <div class="stat"><strong id="pendingCount">—</strong>زیرِ منظوری لسٹنگز</div>
+ <div class="stat"><strong id="approvedCount">—</strong>منظور شدہ</div>
+ <div class="stat"><strong id="rejectedCount">—</strong>مسترد شدہ</div>
+ <div class="stat"><strong id="totalProducts">—</strong>استعمال شدہ اشیاء</div>
+ <div class="stat"><strong id="totalProperty">—</strong>پراپرٹی</div>
+ <div class="stat"><strong id="totalReports">—</strong>کل شکایات</div>
+</div>
+
+<div class="sectionhead admin-block" id="adm-users"><h2>2. User Management</h2></div>
+<p class="hint">رجسٹرڈ صارفین تلاش کریں، ان کی دستیاب تفصیلات دیکھیں اور موجودہ اکاؤنٹ اسٹیٹس چیک کریں۔</p>
+<div class="formgrid" style="margin:12px 0">
+ <div class="field full"><label for="adminUserSearch">صارف تلاش کریں (نام، ای میل، فون یا UID)</label><input id="adminUserSearch" type="search" placeholder="Search users..."></div>
+</div>
+<p id="adminUserCount" class="hint">صارفین کا ڈیٹا لوڈ ہو رہا ہے۔</p>
+<div id="adminUsers" class="empty">صارفین کا ڈیٹا لوڈ ہو رہا ہے۔</div>
+
+<div class="sectionhead admin-block" id="adm-business"><h2>3. Business Management</h2></div>
+<p class="hint">رجسٹرڈ دکانوں اور کاروباری لسٹنگز دیکھیں، تلاش کریں، اور Pending درخواستوں کی منظوری یا مسترد کرنے کا اختیار استعمال کریں۔</p>
+<div class="formgrid" style="margin:12px 0"><div class="field full"><label for="adminBusinessSearch">کاروبار تلاش کریں (نام، کیٹیگری یا شہر)</label><input id="adminBusinessSearch" type="search" placeholder="Search businesses..."></div></div>
+<p id="adminBusinessCount" class="hint">کاروباری ریکارڈ لوڈ ہو رہا ہے۔</p>
+<div id="adminBusinesses" class="empty">Administrator verification required.</div>
+<p class="hint" style="margin-top:20px">تمام اقسام کی لسٹنگز کا مجموعی جائزہ:</p>
+<div id="adminRows"><div class="empty">Administrator verification required.</div></div>
+
+<div class="sectionhead admin-block" id="adm-categories"><h2>6. Categories Management</h2></div>
+<p class="hint">یہاں سے اپنی مرضی کی ذیلی کیٹیگری شامل یا غیر فعال کریں۔ نئی کیٹیگری Add Listing کے متعلقہ انتخاب میں شامل ہوگی۔</p>
+<div class="formgrid"><div class="field"><label>Listing Type</label><select id="newCategoryType"><option value="Service">Services</option><option value="Shop">Shops & Businesses</option><option value="UsedItem">Used Items</option><option value="Property">Property</option></select></div><div class="field"><label>Category Name</label><input id="newCategoryName" maxlength="60" placeholder="مثلاً CCTV Installation"></div></div>
+<button class="btn blue" id="addCategoryBtn" type="button">Add Category</button><p id="categoryAdminMsg" class="message"></p><div id="adminCategories" class="chips"></div>
+
+<div class="sectionhead admin-block" id="adm-reports"><h2>7. Reports & Complaints</h2></div>
+<p class="hint">صارفین کی شکایات دیکھیں اور حل شدہ نشان زد کریں۔</p>
+<div id="adminReports"></div>
+
+<div class="sectionhead admin-block" id="adm-plans"><h2>8. Subscription & Premium Plans</h2></div>
+<div class="notice">Free بنیادی سہولت سب کے لیے برقرار رہے گی۔ Premium پلان اختیاری ہوگا۔ قیمتیں ابھی طے نہیں کی گئیں اور ادائیگی فعال نہیں ہے۔</div>
+<div class="adminrow"><div><b>Free Plan</b><p>بنیادی اکاؤنٹ اور بنیادی لسٹنگ — مفت</p></div><span class="badge">Available concept</span></div>
+<div class="adminrow"><div><b>Monthly Premium Plans</b><p>دکان داروں اور سروس فراہم کرنے والوں کے لیے اضافی سہولتیں — قیمت بعد میں طے ہوگی۔</p></div><span class="badge">Payment setup pending</span></div>
+<div id="subscriptionRecords" class="empty">ابھی کوئی حقیقی subscription record موجود نہیں۔</div>
+
+<div class="sectionhead admin-block" id="adm-income"><h2>10. Income Management</h2></div>
+<div class="notice">شروع میں آمدنی صرف ان تین ذرائع سے ہوگی۔ Payment / AdSense integration ہونے تک اصل آمدنی صفر رہے گی۔</div>
+<div class="stats">
+ <div class="stat"><strong id="revenueTotal">₹0</strong>کل آمدنی</div>
+ <div class="stat"><strong id="premiumActive">0</strong>Active Premium Plans</div>
+ <div class="stat"><strong id="featuredActive">0</strong>Featured Listings</div>
+</div>
+<div class="adminrow"><div><b>Google AdSense</b><p>Google اشتہارات کی آمدنی؛ AdSense اکاؤنٹ اور رپورٹ ابھی منسلک نہیں۔</p></div><span class="badge">Not connected</span></div>
+<div class="adminrow"><div><b>Monthly Premium Plans</b><p>اختیاری ماہانہ پریمیم ممبرشپ۔</p></div><span class="badge">Payment setup pending</span></div>
+<div class="adminrow"><div><b>Featured Listings</b><p>دکان یا سروس کو نمایاں جگہ دکھانے کی اختیاری سہولت۔</p></div><span class="badge">Payment setup pending</span></div>
+
+<div class="sectionhead admin-block" id="adm-payments"><h2>12. Payment Management / History</h2></div>
+<div id="adminPayments" class="empty">ابھی کوئی حقیقی ادائیگی ریکارڈ موجود نہیں۔ Payment gateway منسلک ہونے کے بعد یہاں اصل ریکارڈ آئے گا۔</div>
+<div class="admin-block" id="adm-services"><h3>4. Services Management</h3><p class="hint">صرف Service قسم کی لسٹنگز۔ یہاں سے pending سروس منظور یا مسترد، اور ضرورت پر حذف کی جا سکتی ہے۔</p><div id="adminServices" class="empty">سروسز لوڈ ہو رہی ہیں۔</div></div>
+<div class="admin-block" id="adm-products"><h3>5. Used Items Management</h3><p class="hint">UsedItem قسم کی لسٹنگز؛ pending اشتہارات منظور، مسترد یا حذف کریں۔</p><div id="adminProducts" class="empty">استعمال شدہ اشیاء لوڈ ہو رہی ہیں۔</div></div>
+<div class="admin-block" id="adm-property"><h3>Property Management</h3><p class="hint">مکان، پلاٹ، زمین اور دیگر پراپرٹی لسٹنگز کی نگرانی اور منظوری۔</p><div id="adminProperty" class="empty">پراپرٹی لوڈ ہو رہی ہے۔</div></div>
+<div class="admin-block" id="adm-featured"><h3>9. Featured Listings</h3><p class="hint">فعال نمایاں لسٹنگز اور ان کی مدت۔</p><div id="featuredActiveRows" class="empty">ڈیٹا لوڈ کرنے کے لیے Refresh دبائیں۔</div><button class="btn outline" id="refreshFeatured">Refresh Featured</button></div>
+<div class="admin-block" id="adm-withdraw"><h3>11. Withdraw Management</h3><div class="notice">صرف Premium اور Featured کی تصدیق شدہ وصولیوں سے بیلنس بنے گا۔ AdSense کی رقم Google براہِ راست ادا کرتا ہے، یہاں سے نہیں۔</div><div class="stats"><div class="stat"><strong id="withdrawAvailable">₹0</strong>Available Balance</div><div class="stat"><strong id="withdrawPending">₹0</strong>Pending Withdrawals</div><div class="stat"><strong id="withdrawPaid">₹0</strong>Paid Withdrawals</div></div><div id="withdrawRows" class="empty">کوئی تصدیق شدہ Withdraw ریکارڈ نہیں۔</div><button class="btn outline" id="refreshWithdraw">Refresh Withdrawals</button></div>
+<div class="admin-block" id="adm-location"><h3>13. Location Management</h3><p class="hint">ملک، ریاست اور شہر کی مرکزی فہرست میں ترمیم کریں۔ محفوظ فہرست Firebase settings/locationCatalog میں رکھی جائے گی؛ موجودہ صفحے کی فہرست default رہے گی۔</p><div class="formgrid"><div class="field"><label>Country</label><input id="locCountry" placeholder="India"></div><div class="field"><label>State / Province</label><input id="locState" placeholder="Chhattisgarh"></div><div class="field"><label>City</label><input id="locCity" placeholder="Durg"></div></div><button class="btn blue" id="addAdminLocation">Add Location</button><div id="adminLocationRows" class="empty">Location records لوڈ نہیں ہوئے۔</div></div>
+<div class="admin-block" id="adm-notifications"><h3>14. Notifications Management</h3><p class="hint">یہ محفوظ in-app notification record بنائے گا؛ موبائل push کے لیے Firebase Cloud Messaging اور server function الگ درکار ہیں۔</p><div class="formgrid"><div class="field"><label>Target User UID (خالی = تمام صارفین کے لیے announcement)</label><input id="noticeTarget" placeholder="User UID"></div><div class="field"><label>Title</label><input id="noticeTitle" maxlength="90"></div><div class="field full"><label>Message</label><textarea id="noticeBody" maxlength="1000" rows="3"></textarea></div></div><button class="btn blue" id="sendAdminNotice">Save Notification</button><div id="noticeRows" class="empty">Notifications لوڈ نہیں ہوئیں۔</div></div>
+<div class="admin-block" id="adm-support"><h3>15. Messages & Support</h3><div id="supportRows" class="empty">Support tickets لوڈ نہیں ہوئے۔</div></div>
+<div class="admin-block" id="adm-settings"><h3>16. Website Settings</h3><div class="formgrid"><div class="field"><label>Website Name</label><input id="setSiteName" value="Apna Area"></div><div class="field"><label>Support Email</label><input id="setSupportEmail" type="email"></div><div class="field"><label>Support Phone</label><input id="setSupportPhone" inputmode="tel"></div><div class="field"><label>Default Country</label><input id="setDefaultCountry" value="India"></div><div class="field full"><label>Announcement / Notice</label><textarea id="setAnnouncement" rows="2"></textarea></div></div><button class="btn blue" id="saveAdminSettings">Save Website Settings</button><p id="settingsMsg" class="message"></p></div>
+<div class="admin-block" id="adm-security"><h3>17. Admin Security</h3><div class="adminrow"><div><b>Signed-in Account</b><p id="secEmail">—</p></div><span class="badge" id="secClaim">Checking…</span></div><div class="adminrow"><div><b>Firebase UID</b><p id="secUid">—</p></div></div><p class="notice">Admin اجازت صرف طے شدہ Owner UID سے ملتی ہے۔ یہی UID Firestore Rules میں بھی چیک ہوتا ہے؛ عام صارف اپنی طرف سے Admin نہیں بن سکتا۔ حساس Admin کارروائیاں Rules کے ذریعے محفوظ ہیں۔</p><button class="btn outline" id="refreshSec">Refresh Security</button><button class="btn outline" id="adminSignOut">Admin Sign Out</button></div>
+<div class="admin-block" id="adm-ads"><h3>18. Advertisement Management</h3><p class="notice">یہ صرف placement configuration محفوظ کرتا ہے۔ AdSense منظوری، اصل publisher script اور ad slot کے بغیر اشتہار ظاہر نہیں ہوگا۔</p><div class="formgrid"><div class="field"><label>Placement</label><select id="adPlacement"><option>Header</option><option>Home Top</option><option>Between Search Results</option><option>Footer</option></select></div><div class="field"><label>Ad Type</label><select id="adType"><option>AdSense</option><option>Manual Banner</option></select></div><div class="field"><label>Ad Slot ID (optional)</label><input id="adSlot" maxlength="80"></div><div class="field"><label>Status</label><select id="adEnabled"><option value="false">Disabled</option><option value="true">Enabled (configuration only)</option></select></div></div><button class="btn blue" id="saveAdPlacement">Save Placement</button><div id="adRows" class="empty">Ad placements لوڈ نہیں ہوئے۔</div></div>
+<div class="admin-block" id="adm-google-ads"><h3>19. Google Ads Approval & Control</h3><p class="notice">اصل AdSense approval، ad review اور block/allow Google کے اکاؤنٹ میں ہی ہوگا؛ یہاں سے Google کے فیصلے تبدیل نہیں کیے جا سکتے۔</p><p><a class="btn outline" href="https://www.google.com/adsense/" target="_blank" rel="noopener">Open Google AdSense</a> <a class="btn outline" href="https://support.google.com/adsense/answer/13547173" target="_blank" rel="noopener">Ad Review Center Help</a></p><div class="field"><label>AdSense Status (اپنی اصل حالت درج کریں)</label><select id="adsenseStatus"><option>Not connected</option><option>Applied</option><option>Under review</option><option>Approved</option><option>Action required</option><option>Rejected</option></select></div><div class="field"><label>Admin Note</label><textarea id="adsenseNote" rows="2"></textarea></div><button class="btn blue" id="saveAdsenseStatus">Save Status Note</button><p id="adsenseMsg" class="message"></p></div>
+<div class="admin-block" id="adm-sub-approval"><h3>20. Subscription Approval</h3><p class="notice">ادائیگی اپنے بینک/گیٹ وے میں حقیقتاً وصول ہونے کی تصدیق کے بعد ہی Verify کریں۔ محض screenshot یا reference کافی نہیں۔</p><div id="subscriptionApprovalRows" class="empty">Subscription درخواستیں لوڈ نہیں ہوئیں۔</div></div>
+<div class="admin-block" id="adm-feature-approval"><h3>21. Featured Listing Approval</h3><p class="notice">اصل رقم وصول ہونے اور Listing ID/Owner UID ملانے کے بعد ہی Featured فعال کریں۔</p><div id="featuredApprovalRows" class="empty">Featured درخواستیں لوڈ نہیں ہوئیں۔</div></div>
+<p class="message" id="adminMsg"></p>
+</section>
+<section class="page" id="detailPage"><button class="btn blue back" data-home>← Back to Home</button><div id="detail"></div></section>
+</main><footer><h2>Apna Area</h2><p>Local services • Shops & businesses • Used items • Property</p><p><a href="#about" style="color:white" data-static="about">About</a> • <a href="#contact" style="color:white" data-static="contact">Contact</a> • <a href="#privacy" style="color:white" data-static="privacy">Privacy Policy</a> • <a href="#terms" style="color:white" data-static="terms">Terms</a> • <a href="#report" style="color:white" id="reportOpen">Report / Complaint</a></p><p style="font-size:12px">Independent sellers and service providers publish their own listings.</p></footer>
+<div class="modal" id="loginModal"><div class="modalbox"><div class="modalhead"><h2>Welcome to Apna Area</h2><button class="close" data-close>✕</button></div><p class="hint">Sign in to add listings and manage your account.</p>
+<div class="field"><label>Mobile Number / Country Code</label><select id="mobileCountryCode"><option value="+91">India +91</option><option value="+1">USA / Canada +1</option><option value="+44">UK +44</option><option value="+971">UAE +971</option><option value="+966">Saudi Arabia +966</option><option value="+92">Pakistan +92</option><option value="+880">Bangladesh +880</option><option value="+61">Australia +61</option></select><input id="mobile" maxlength="15" inputmode="numeric" placeholder="Mobile number"></div><div id="recaptcha-container"></div>
+<button class="btn blue" id="sendOtp" style="width:100%">Send OTP</button><div class="field hide" id="otpBox"><label>6 digit OTP</label><input id="otp" maxlength="6" inputmode="numeric"></div><button class="btn green hide" id="verifyOtp" style="width:100%">Verify OTP</button><p class="message" id="loginMsg"></p><p style="text-align:center;color:#78879a">— OR —</p><button class="btn outline" id="google" style="width:100%">🌐 Continue with Google</button></div></div>
+
+
+
+
+
+<div class="modal" id="aaMapModal" aria-hidden="true"><div class="modalbox" style="width:min(760px,100%);max-height:92vh;overflow:auto"><div class="modalhead"><h3>📍 Select Exact Location</h3><button type="button" class="close" id="closeAaMap">✕</button></div><p class="hint">Get your current location, search for an address, or tap the desired place on the map.</p><input id="aaMapSearch" type="search" placeholder="Search address / area / city" style="width:100%;padding:12px;margin:8px 0"><div class="location-actions"><button type="button" class="btn outline" id="aaMapFind">Search Address</button><button type="button" class="btn outline" id="aaMapUseLocation">📍 Use Current Location</button></div><div id="aaLeafletMap" style="height:360px;width:100%;margin-top:12px;border-radius:12px;z-index:1"></div><p class="hint" id="aaMapStatus">Select a location on the map.</p><button type="button" class="btn blue" id="aaMapConfirm" disabled>Confirm This Location</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+/* Firebase is optional for the public preview. Location and demo listings must still work if its CDN is unavailable. */
+const $=id=>document.getElementById(id);
+let auth=null,db=null,storage=null,user=null,admin=false,confirmOtp=null,recaptcha=null;
+let aaListingLat=null,aaListingLng=null,aaEditLat=null,aaEditLng=null;
+let aaMap=null,aaMapMarker=null,aaMapTarget='listing',aaMapPoint=null;
+function aaSetListingPoint(lat,lng){aaListingLat=Number(lat);aaListingLng=Number(lng);$('listingLat').value=aaListingLat;$('listingLng').value=aaListingLng;$('mapUrl').value=`https://www.google.com/maps?q=${aaListingLat},${aaListingLng}`;$('geoMsg').textContent=`Location saved: ${aaListingLat.toFixed(6)}, ${aaListingLng.toFixed(6)}`;}
+function aaSetEditPoint(lat,lng){aaEditLat=Number(lat);aaEditLng=Number(lng);$('editMap').value=`https://www.google.com/maps?q=${aaEditLat},${aaEditLng}`;$('editGeoMsg').textContent=`Location saved: ${aaEditLat.toFixed(6)}, ${aaEditLng.toFixed(6)}`;}
+function aaApplyMapPoint(lat,lng,zoom=16){aaMapPoint=[Number(lat),Number(lng)];if(aaMap){aaMap.setView(aaMapPoint,zoom);if(!aaMapMarker)aaMapMarker=L.marker(aaMapPoint,{draggable:true}).addTo(aaMap);else aaMapMarker.setLatLng(aaMapPoint);aaMapMarker.off('dragend').on('dragend',e=>{const p=e.target.getLatLng();aaApplyMapPoint(p.lat,p.lng,16);aaSaveMapPoint();});}aaSaveMapPoint();}
+function aaSaveMapPoint(){if(!aaMapPoint)return;if(aaMapTarget==='edit')aaSetEditPoint(...aaMapPoint);else aaSetListingPoint(...aaMapPoint);$('aaMapConfirm').disabled=false;$('aaMapConfirm').textContent='Done — Location Saved';$('aaMapStatus').textContent='✓ Location has been saved to the form. Tap Done to close the map.';}
+function aaUseCurrentMapLocation(){const status=$('aaMapStatus');if(!navigator.geolocation){status.textContent='Location is not available in this browser. Search for an address or tap a place on the map.';return;}status.textContent='Getting your current location… Please allow location access on your phone.';navigator.geolocation.getCurrentPosition(pos=>{aaApplyMapPoint(pos.coords.latitude,pos.coords.longitude,17);status.textContent='✓ Your current location has been selected and saved.';},err=>{status.textContent='Could not get your current location. Turn on Location and allow access, or search for an address / place a pin on the map.';},{enableHighAccuracy:true,timeout:20000,maximumAge:0});}
+function aaOpenMap(target){aaMapTarget=target;const lat=target==='edit'?aaEditLat:aaListingLat,lng=target==='edit'?aaEditLng:aaListingLng;const hasSaved=Number.isFinite(lat)&&Number.isFinite(lng);aaMapPoint=hasSaved?[lat,lng]:null;const center=hasSaved?[lat,lng]:[22.7196,75.8577];$('aaMapConfirm').disabled=!hasSaved;$('aaMapConfirm').textContent=hasSaved?'Done — Location Saved':'Select a Location First';$('aaMapStatus').textContent=hasSaved?'Showing the previously saved location.':'Get your current location or search for an address.';$('aaMapModal').classList.add('show');$('aaMapModal').setAttribute('aria-hidden','false');setTimeout(()=>{if(typeof L==='undefined'){$('aaMapStatus').textContent='The map could not load. Check your internet connection, then use Current Location.';return;}if(!aaMap){aaMap=L.map('aaLeafletMap').setView(center,13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(aaMap);aaMap.on('click',e=>aaApplyMapPoint(e.latlng.lat,e.latlng.lng,16));}aaMap.invalidateSize();aaMap.setView(center,hasSaved?16:13);if(hasSaved){if(!aaMapMarker)aaMapMarker=L.marker(center,{draggable:true}).addTo(aaMap);else aaMapMarker.setLatLng(center);aaMapMarker.off('dragend').on('dragend',e=>{const p=e.target.getLatLng();aaApplyMapPoint(p.lat,p.lng,16);});}else{if(aaMapMarker){aaMap.removeLayer(aaMapMarker);aaMapMarker=null;}/* Ask for GPS automatically; user can deny and use address search instead. */aaUseCurrentMapLocation();}},450);}
+$('openListingMap').onclick=()=>aaOpenMap('listing');$('openEditMap').onclick=()=>aaOpenMap('edit');$('closeAaMap').onclick=()=>{$('aaMapModal').classList.remove('show');$('aaMapModal').setAttribute('aria-hidden','true')};$('aaMapConfirm').onclick=()=>{if(!aaMapPoint){$('aaMapStatus').textContent='First select Current Location, Search Address, or place a pin on the map.';return;}aaSaveMapPoint();$('aaMapModal').classList.remove('show');$('aaMapModal').setAttribute('aria-hidden','true');};
+$('aaMapUseLocation').onclick=aaUseCurrentMapLocation;
+$('aaMapFind').onclick=async()=>{const q=$('aaMapSearch').value.trim();if(!q){$('aaMapStatus').textContent='First enter your area, village, city, or full address.';return;}try{$('aaMapStatus').textContent='Searching for address…';let found=null;/* Photon is CORS-friendly on mobile browsers. */const url='https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(q);try{const r=await fetch(url,{headers:{'Accept':'application/json'}});if(r.ok){const data=await r.json();const f=data.features&&data.features[0];if(f&&f.geometry&&f.geometry.coordinates)found={lat:Number(f.geometry.coordinates[1]),lng:Number(f.geometry.coordinates[0])};}}catch(_){}if(!found){try{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q);const r2=await fetch(u);if(r2.ok){const a=await r2.json();if(a&&a[0])found={lat:Number(a[0].lat),lng:Number(a[0].lon)};}}catch(_){}}if(!found)throw Error('Address not found. Try a shorter city or area name, or place a pin on the map manually.');aaApplyMapPoint(found.lat,found.lng,16);$('aaMapStatus').textContent='✓ Address found and location saved to the form. Tap Done.';}catch(e){$('aaMapStatus').textContent=e.message||'Search failed. Use Current Location or place a pin on the map.';}};
+$('aaMapSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){$('aaMapFind').click();}});
+$('useMyLocation').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent='Location is not available in this browser. Select a location on the map.';return;}m.textContent='Getting your current location…';navigator.geolocation.getCurrentPosition(pos=>{aaSetListingPoint(pos.coords.latitude,pos.coords.longitude);m.textContent='✓ Current location saved.';},()=>{m.textContent='Could not get your location. Turn on Location and allow access, or select a location on the map.';},{enableHighAccuracy:true,timeout:20000,maximumAge:0});};
+$('editUseMyLocation').onclick=()=>{const m=$('editGeoMsg');if(!navigator.geolocation){m.textContent='Location is not available. Select a location on the map.';return;}m.textContent='Getting your current location…';navigator.geolocation.getCurrentPosition(pos=>{aaSetEditPoint(pos.coords.latitude,pos.coords.longitude);m.textContent='✓ Current location saved.';},()=>{m.textContent='Could not get your location. Allow Location access or select a point on the map.';},{enableHighAccuracy:true,timeout:20000,maximumAge:0});};
+
+try {
+  if (typeof firebase !== "undefined" && firebase.initializeApp) {
+    if (!firebase.apps.length) firebase.initializeApp({apiKey:"AIzaSyANod7uEhx0j6pepDMR82X3IzAn5vzlN3s",authDomain:"apna-area-b5ea0.firebaseapp.com",projectId:"apna-area-b5ea0",storageBucket:"apna-area-b5ea0.firebasestorage.app",messagingSenderId:"397667859531",appId:"1:397667859531:web:481630247ee6c050a9e1ce",measurementId:"G-B7X2C9GDF3"});
+    auth=firebase.auth(); auth.languageCode="en"; db=firebase.firestore(); storage=firebase.storage();
+  }
+} catch (e) { console.warn("Firebase unavailable; showing preview mode.", e); }
+
+const cats=[["Services","🛠️","#e8f2ff"],["Businesses","🏪","#e5f8ed"],["Used Items","🚗","#fff1df"],["Property","🏡","#e4f7fa"]];
+const serviceList=["Electrician","Plumber","Carpenter","Painter","AC Repair","Cleaner","Driver","Mason","Labour","Beautician","Tailor","Mobile Repair","Computer Repair","Other"];
+const businessList=["Grocery","Mobile Shop","Restaurant","Medical","Clothing","Hardware","Electronics","Beauty Salon","Automobile","Stationery","Other"];
+const productList=["Mobile","Electronics","Furniture","Bike","Car","Home Appliances","Clothes","Property","Other"];
+const states=["Andhra Pradesh","Assam","Bihar","Chhattisgarh","Delhi","Goa","Gujarat","Haryana","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Odisha","Punjab","Rajasthan","Tamil Nadu","Telangana","Uttar Pradesh","Uttarakhand","West Bengal"];
+const cities={"Chhattisgarh":["Durg","Bhilai","Raipur","Bilaspur","Jamul"],"Madhya Pradesh":["Indore","Bhopal","Ujjain","Jabalpur","Gwalior"],"Maharashtra":["Mumbai","Pune","Nagpur"],"Delhi":["New Delhi"],"Uttar Pradesh":["Lucknow","Kanpur","Agra"]};
+const countries=["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Pakistan","Bangladesh","Canada","Australia"];
+const samples=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fill(id,arr,first){$(id).innerHTML=`<option value="">${first}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("")}
+fill("country",countries,"Select Country");
+const browseCats=[
+ ["Old Mobile","📱","#e8f2ff"],["Used Car","🚗","#fff1df"],["Used Bike","🏍️","#e8f2ff"],["Old Laptop","💻","#e5f8ed"],
+ ["Old Electronics","📺","#fff1df"],["Old Refrigerator","🧊","#e4f7fa"],["Old AC","❄️","#e8f2ff"],["Old Washing Machine","🧺","#e5f8ed"],
+ ["Furniture","🛋️","#fff1df"],["House for Sale","🏠","#e4f7fa"],["Residential Plot","🏡","#e5f8ed"],["Apartment / Flat","🏢","#e8f2ff"],
+ ["Commercial Plot","🏬","#fff1df"],["Restaurant","🍽️","#e5f8ed"],["Clothing & Fashion","👕","#e8f2ff"],["Shoes & Footwear","👟","#fff1df"],
+ ["Grocery & Supermarket","🛒","#e5f8ed"],["Cafe","☕","#e8f2ff"],["Bakery","🥐","#fff1df"],["Mobile Repair","🔧","#e4f7fa"],
+ ["AC Repair","🛠️","#e8f2ff"],["Electrician","💡","#fff1df"],["Plumber","🚰","#e4f7fa"],["Home Cleaning","🧹","#e5f8ed"],
+ ["Car Repair","🔩","#fff1df"],["Bike Repair","🛵","#e8f2ff"],["Beauty & Salon","💇","#e5f8ed"],["Home Tutor","📚","#e4f7fa"]
+];
+const categoryGroups={
+ used:["Old Mobile","Used Car","Used Bike","Old Laptop","Old Electronics","Old Refrigerator","Old AC","Old Washing Machine","Furniture"],
+ property:["House for Sale","Residential Plot","Apartment / Flat","Commercial Plot"],
+ shops:["Restaurant","Clothing & Fashion","Shoes & Footwear","Grocery & Supermarket","Cafe","Bakery"],
+ services:["Mobile Repair","AC Repair","Electrician","Plumber","Home Cleaning","Car Repair","Bike Repair","Beauty & Salon","Home Tutor"]
+};
+function renderCategoryGroup(group){
+ const target=$("group-"+group);
+ const names=categoryGroups[group]||[];
+ target.innerHTML='<div class="grid">'+browseCats.filter(([name])=>names.includes(name)).map(([q,i,c])=>`<button class="cat" type="button" data-query="${q}"><span class="ico" style="--tint:${c}">${i}</span><span>${q}</span></button>`).join("")+'</div>';
+}
+Object.keys(categoryGroups).forEach(renderCategoryGroup);
+function openCategoryGroup(group){
+ const target=$("group-"+group), head=document.querySelector(`[data-toggle-group="${group}"]`);
+ if(!target||!head)return;
+ const opening=target.hidden;
+ target.hidden=!opening;head.setAttribute("aria-expanded",String(opening));
+}
+document.querySelectorAll("[data-toggle-group]").forEach(btn=>btn.addEventListener("click",()=>openCategoryGroup(btn.dataset.toggleGroup)));
+document.querySelectorAll("[data-group]").forEach(btn=>btn.addEventListener("click",()=>{openCategoryGroup(btn.dataset.group);$("group-"+btn.dataset.group).scrollIntoView({behavior:"smooth",block:"nearest"});}));
+
+const servicePhotoMap={
+"Electrician":["https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=82","Electrical work"],
+"Plumber":["https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=82","Pipe & water repair"],
+"Carpenter":["https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=82","Woodwork & furniture"],
+"Painter":["https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=82","Home painting"],
+"AC Repair":["https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=82","Air conditioner maintenance"],
+"Cleaner":["https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=82","Home & office cleaning"],
+"Driver":["https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=700&q=82","Driver on demand"],
+"Mason":["https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=82","Masonry & construction"],
+"Labour":["https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=82","Daily work assistance"],
+"Beautician":["https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=82","Beauty & salon"],
+"Tailor":["https://images.unsplash.com/photo-1780504863007-44f229d4d33f?auto=format&fit=crop&w=900&q=85","Stitching & alterations"],
+"Mobile Repair":["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=82","Phone repair"],
+"Computer Repair":["https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=82","Laptop & computer service"],
+"Other":["https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=82","More local professionals"]
+};
+$("services").innerHTML=serviceList.map(x=>{const [photo,sub]=servicePhotoMap[x]||["","Find a professional"];return `<button class="service-photo-card" type="button" data-query="${x}" aria-label="Find ${x}"><img src="${photo}" alt="${x} service" loading="lazy"><span>${x}<small>${sub}</small></span></button>`}).join("");fill("category",[...new Set([...serviceList,...businessList,...productList])],"Choose category");
+
+
+function page(id,fromPopState=false){
+  if(id==="adminPage" && (!user || !isOwnerAdminUser(user))){alert("یہ صفحہ صرف ویب سائٹ کے مالک کے اکاؤنٹ کے لیے ہے۔");id="home";}
+  ["home","resultsPage","sellerPage","adminPage","detailPage","profilePage","editPage","reportPage","guidePage","supportPage"].forEach(x=>$(x).style.display=x===id?"block":"none");
+  if(!fromPopState){
+    const url=id==="home"?(location.pathname+location.search):("#"+id);
+    history.pushState({apnaAreaPage:id},"",url);
+  }
+  window.scrollTo(0,0);
+}
+function home(){page("home")}
+// Reliable hamburger navigation: event delegation keeps every menu item clickable.
+const menuToggle=$("menuToggle"),siteMenu=$("siteMenu");
+function closeSiteMenu(){siteMenu.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
+menuToggle.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const open=siteMenu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});
+siteMenu.addEventListener("click",async e=>{
+ e.stopPropagation();
+ const b=e.target.closest("button"); if(!b)return;
+ e.preventDefault();
+ const action=b.dataset.siteNav;
+ if(action){
+  closeSiteMenu();
+  if(action==="home"){home();return}
+  if(action==="search"){home();setTimeout(()=>{$("query").focus();window.scrollTo({top:document.querySelector(".search").offsetTop-15,behavior:"smooth"})},50);return}
+  if(action==="account"){$("loginOpen").click();return}
+  if(action==="add"){$("sellerOpen").click();return}
+  if(action==="support"){if(!user){login();$("loginMsg").textContent="Support message bhejne ke liye pehle Login karein.";return}page("supportPage");return}
+  const title={businesses:"Businesses",services:"Services",buy:"Buy & Sell"}[action];
+  if(title){
+   page("resultsPage");$("resultTitle").textContent=title;
+   $("resultLoc").textContent=[$("city").value,$("state").value,$("country").value].filter(Boolean).join(", ");
+   try{let items=await allListings();
+    if(action==="businesses")items=items.filter(x=>String(x.type||"").toLowerCase()==="shop"||String(x.type||"").toLowerCase()==="business");
+    if(action==="services")items=items.filter(x=>String(x.type||"").toLowerCase()==="service");
+    if(action==="buy")items=items.filter(x=>String(x.type||"").toLowerCase()==="product");
+    const c=$("country").value,st=$("state").value,ct=$("city").value;
+    items=items.filter(x=>(!c||!x.country||x.country===c)&&(!st||!x.state||x.state===st)&&(!ct||!x.city||x.city===ct));
+    draw($("resultCards"),items);
+   }catch(err){$("resultCards").textContent="Could not load listings: "+err.message}
+   return;
+  }
+ }
+ if(b.dataset.static){
+  closeSiteMenu();const t=b.dataset.static;
+  const content={about:"Apna Area is an open marketplace. Independent sellers and service providers publish their own listings; Apna Area does not own their shops or inventory.",contact:"Contact: Please add your official support email and phone number before publishing.",privacy:"Privacy Policy: Apna Area uses account and listing information to operate the marketplace. Publish a complete policy describing data collection, storage, sharing, retention and user rights before launch.",terms:"Terms: Sellers are responsible for their listings, products, services, prices and lawful conduct. Users should verify sellers before making payments. Publish reviewed legal terms before launch."};
+  $("detail").innerHTML=`<h2>${t[0].toUpperCase()+t.slice(1)}</h2><p>${esc(content[t])}</p>`;page("detailPage");return;
+ }
+ if(b.dataset.siteNav==="guide"){closeSiteMenu();page("guidePage");return;}
+ if(b.id==="menuLoginLogout"){
+  closeSiteMenu();if(user&&auth){if(confirm("Are you sure you want to log out?"))await auth.signOut()}else login();
+ }
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap"))closeSiteMenu()});
+document.querySelectorAll("[data-home]").forEach(x=>x.onclick=home);
+
+// Android/browser Back: return to the Home page from any internal page.
+history.replaceState({apnaAreaPage:"home"},"",location.pathname+location.search);
+window.addEventListener("popstate",()=>{
+  const homeVisible=$("home").style.display!=="none";
+  if(!homeVisible){
+    page("home",true);
+    // Keep the address clean after returning Home with the phone Back button.
+    history.replaceState({apnaAreaPage:"home"},"",location.pathname+location.search);
+  }
+});
+
+fill("state",[],"Select State");fill("city",[],"Select City");
+$("country").onchange=()=>{fill("state",$("country").value==="India"?states:["Other / Select manually"],"Select State");$("state").disabled=!$("country").value;$("city").disabled=true;fill("city",[],"Select City");locChanged()};
+$("state").onchange=()=>{fill("city",cities[$("state").value]||["Other / Select manually"],"Select City");$("city").disabled=!$("state").value;locChanged()};$("city").onchange=locChanged;
+function locChanged(){let c=$("country").value,s=$("state").value,t=$("city").value;localStorage.setItem("apnaAreaCountry",c);localStorage.setItem("apnaAreaState",s);localStorage.setItem("apnaAreaCity",t);$("locText").textContent=[t,s,c].filter(Boolean).join(", ")||"Showing sample listings — select a location to filter";$("lcountry").value=c;$("lstate").value=s;$("lcity").value=t;loadHome()}
+let sc=localStorage.getItem("apnaAreaCountry");if(sc){$("country").value=sc;$("country").onchange();$("state").value=localStorage.getItem("apnaAreaState")||"";$("state").onchange();$("city").value=localStorage.getItem("apnaAreaCity")||"";}
+function draw(target,items){target.innerHTML=items.length?items.map(x=>`<article class="listing" role="button" tabindex="0" data-card="${esc(x.id)}" style="cursor:pointer"><div class="art">${x.imageUrl?`<img src="${esc(x.imageUrl)}" alt="${esc(x.name)}" loading="lazy">`:(x.icon||"🏪")}</div><div class="body"><span class="badge">${String(x.id||"").startsWith("demo")?"Demo Preview":esc(x.type||"Listing")}</span><h3>${esc(x.name)}</h3><p>${esc(x.category||"")}</p>${(x.type==="UsedItem"||x.type==="Property")&&x.price!=null?`<p class="listing-price">${esc(money(x.price,x.currencyCode))}</p>`:""}<p>📍 ${esc([x.city,x.state,x.country].filter(Boolean).join(", "))}</p><p>${esc(x.description||"")}</p><button class="small" type="button" data-detail="${esc(x.id)}">View Details</button>${x.phone?`<a class="small" href="tel:${esc(x.phone)}" data-nocard>☎ Call Now</a>`:""}${x.whatsapp?`<a class="small" href="https://wa.me/${esc(x.whatsapp)}" target="_blank" rel="noopener" data-nocard>WhatsApp</a>`:""}</div></article>`).join(""):'<div class="empty">No listings found yet. Sellers and service providers can publish a listing directly.</div>';
+target.querySelectorAll("[data-card]").forEach(card=>{const openCard=e=>{if(e.target.closest('[data-nocard]'))return;detail(items.find(x=>x.id===card.dataset.card))};card.addEventListener('click',openCard);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(e)}})});
+target.querySelectorAll("[data-detail]").forEach(b=>b.onclick=e=>{e.stopPropagation();detail(items.find(x=>x.id===b.dataset.detail))})}
+async function allListings(){let a=[];if(!db)return a;for(const status of ["approved"]){try{const snap=await db.collection("listings").where("status","==",status).limit(100).get();snap.forEach(d=>{if(!a.some(x=>x.id===d.id))a.push({id:d.id,...d.data()})})}catch(e){console.warn("Could not read "+status+" listings",e.code||e.message)}}return a}
+async function loadHome(){let all=await allListings(),c=$("country").value,s=$("state").value,t=$("city").value;let real=all.filter(x=>!String(x.id||"").startsWith("demo"));real=real.filter(x=>(!c||!x.country||x.country===c)&&(!s||!x.state||x.state===s)&&(!t||!x.city||x.city===t));/* Only published listings are displayed. */draw($("homeResults"),real.slice(0,12))}
+function search(q){page("resultsPage");$("resultTitle").textContent=q?`Results for: ${q}`:"Search Results";$("resultLoc").textContent=[$("city").value,$("state").value,$("country").value].filter(Boolean).join(", ");allListings().then(a=>{let c=$("country").value,s=$("state").value,t=$("city").value;a=a.filter(x=>(!c||!x.country||x.country===c)&&(!s||!x.state||x.state===s)&&(!t||!x.city||x.city===t));if(q==="Businesses")a=a.filter(x=>x.type==="Shop");else if(q==="Buy & Sell")a=a.filter(x=>["UsedItem","Product"].includes(x.type));else if(q)a=a.filter(x=>[x.name,x.type,x.category,x.description].join(" ").toLowerCase().includes(q.toLowerCase()));draw($("resultCards"),a)})}
+$("searchBtn").onclick=()=>search($("query").value.trim());$("query").onkeydown=e=>{if(e.key==="Enter")search($("query").value.trim())};document.addEventListener("click",e=>{let b=e.target.closest("[data-query]");if(b)search(b.dataset.query)});
+function detail(x){if(!x)return;$("detail").innerHTML=`<span class="badge">${esc(x.type)}</span>${(x.photos&&x.photos.length?x.photos:[x.imageUrl].filter(Boolean)).map(u=>`<img src="${esc(u)}" alt="${esc(x.name)}" style="width:min(100%,180px);height:130px;object-fit:cover;border-radius:12px;margin:4px">`).join("")}<h2>${esc(x.name)}</h2><p>${esc(x.description)}</p><p><b>Category:</b> ${esc(x.category)}</p>${x.type==="Product"&&x.price!=null?`<p><b>Price:</b> ₹${esc(x.price)}</p>`:""}${x.type==="Shop"?`<p><b>Owner:</b> ${esc(x.ownerName||"")}</p><p><b>Shop address:</b> ${esc(x.shopAddress||"")}</p>`:""}${x.type==="Service"?`<p><b>Provider:</b> ${esc(x.providerName||"")}</p><p><b>Service:</b> ${esc(x.serviceName||"")}</p><p><b>Work address:</b> ${esc(x.serviceAddress||"")}</p>`:""}<p><b>Location:</b> ${esc([x.area,x.city,x.state,x.country].filter(Boolean).join(", "))}</p>${x.mapUrl?`<p><a class="btn outline" href="${esc(x.mapUrl)}" target="_blank" rel="noopener">📍 Open Shop Location in Maps</a></p>`:""}${x.phone?`<a class="btn blue" href="tel:${esc(x.phone)}">☎ Call Now</a>`:""}${x.whatsapp?` <a class="btn green" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.whatsapp)}">WhatsApp</a>`:""}`;page("detailPage")}
+function login(){ $("loginModal").classList.add("show") }$("loginOpen").onclick=()=>{if(user){page("profilePage");loadProfile()}else login()};$("sellerOpen").onclick=()=>{if(!user){login();$("loginMsg").textContent="Please sign in before adding a listing.";return}page("sellerPage")};document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("loginModal").classList.remove("show"));$("loginModal").onclick=e=>{if(e.target===$("loginModal"))$("loginModal").classList.remove("show")};
+$("sendOtp").onclick=async()=>{let p=$("mobile").value.trim(),m=$("loginMsg");if(!auth){m.textContent="Sign-in is unavailable in preview mode. Open the published HTTPS website with internet access.";return}if(!/^[0-9]{7,15}$/.test(p)){m.textContent="Enter a valid mobile number.";return}try{if(!recaptcha){recaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal"});await recaptcha.render()}confirmOtp=await auth.signInWithPhoneNumber($("mobileCountryCode").value+p,recaptcha);$("otpBox").classList.remove("hide");$("verifyOtp").classList.remove("hide");m.textContent="OTP sent. Enter the 6 digit code."}catch(e){m.textContent="OTP error: "+e.message;if(recaptcha){recaptcha.clear();recaptcha=null}}};
+$("verifyOtp").onclick=async()=>{try{if(!auth)throw Error("Sign-in is unavailable in preview mode.");let code=$("otp").value.trim();if(!confirmOtp||!/^[0-9]{6}$/.test(code))throw Error("Request OTP first and enter the 6 digit code.");await confirmOtp.confirm(code);$("loginModal").classList.remove("show")}catch(e){$("loginMsg").textContent=e.message}};
+// Keep the Firebase session on this device/browser. Use LOCAL persistence.
+// Google sign-in uses a popup instead of redirect: this avoids the
+// "missing initial state" error caused by partitioned/blocked sessionStorage.
+if(auth){auth.languageCode='en';auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("Auth persistence:",e));}
+$("google").onclick=async()=>{
+  const m=$("loginMsg");
+  if(!auth){m.textContent="Firebase sign-in could not start. Open the published HTTPS website and try again.";return;}
+  m.textContent="Google sign-in opening...";
+  try{
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    const provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account",hl:"en"});
+    const result=await auth.signInWithPopup(provider);
+    if(result&&result.user){
+      user=result.user;
+      updateAccountHeader(result.user);
+      $("loginModal").classList.remove("show");
+      m.textContent="Google Login successful.";
+    }
+  }catch(e){
+    console.error("Google sign-in:",e);
+    if(e.code==="auth/popup-closed-by-user") m.textContent="Google sign-in was closed before completion. Please tap Google Login and finish selecting your account.";
+    else if(e.code==="auth/popup-blocked") m.textContent="Your browser blocked the Google sign-in window. Allow pop-ups for this website, then try again.";
+    else m.textContent="Google Login Error: "+(e.code||"unknown")+" — "+(e.message||"Please try again.");
+  }
+};
+function updateAccountHeader(u){
+ const b=$("loginOpen"),badge=$("headerEmailInitial");if(!b||!badge)return;
+ const email=(u&&u.email)||"",name=(u&&u.displayName)||"My Profile",photo=u&&u.photoURL;
+ if(photo){badge.outerHTML=`<img class="header-profile-photo" id="headerEmailInitial" src="${esc(photo)}" alt="Google profile photo">`}
+ else{badge.outerHTML=`<span class="email-initial" id="headerEmailInitial">${esc(email?email.trim().charAt(0).toUpperCase():"?")}</span>`}
+ const label=b.querySelector(".home-shortcut-label");
+ if(label)label.innerHTML=u?`${esc(name)}<small class="account-email">${esc(email)}</small>`:"My Profile";
+ b.title=u?`${name} • ${email}`:"Sign in to view My Profile";
+ b.setAttribute("aria-label",u?`${name} ${email}`:"Sign in to view My Profile");
+}
+if(auth) auth.onAuthStateChanged(async u=>{user=u;updateAccountHeader(u);if(u){if(window.apnaLoadCustomCategories)window.apnaLoadCustomCategories();if(db){try{const userRef=db.collection("users").doc(u.uid);const userSnap=await userRef.get();const profileData={uid:u.uid,name:u.displayName||"",email:u.email||"",phone:u.phoneNumber||"",photoURL:u.photoURL||"",lastLogin:firebase.firestore.FieldValue.serverTimestamp()};if(!userSnap.exists||!userSnap.data().createdAt){const authCreatedAt=u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime):null;profileData.createdAt=authCreatedAt&&!isNaN(authCreatedAt.getTime())?firebase.firestore.Timestamp.fromDate(authCreatedAt):firebase.firestore.FieldValue.serverTimestamp();}await userRef.set(profileData,{merge:true});if(window.apnaLoadCustomCategories)await window.apnaLoadCustomCategories();}catch(e){console.error("Profile sync failed:",e);const pm=$("profileMsg");if(pm)pm.textContent="Login successful, but profile could not be saved to Firebase: "+(e.code||e.message);}}try{admin=isOwnerAdminUser(u)}catch(e){admin=false}$("adminOpen").classList.toggle("hide",!admin)}else{admin=false;$("adminOpen").classList.add("hide")}});
+$("loginOpen").ondblclick=async()=>{if(auth&&user&&confirm("Sign out?"))await auth.signOut()};
+// Fixed Owner Admin account; must match Firestore Rules.
+const OWNER_ADMIN_UID = "PqLH6Sz4LiWzI8ylVde08VCP17G3";
+function isOwnerAdminUser(u) { return !!u && u.uid === OWNER_ADMIN_UID; }
+
+// Cloudinary unsigned image upload.
+// Public settings only: Cloud Name + Upload Preset. Never place an API Secret in this HTML.
+const CLOUDINARY_CLOUD_NAME = "enqmt3e6";
+const CLOUDINARY_UPLOAD_PRESET = "apna_area_upload";
+
+async function uploadApnaAreaImages(files, listingId){
+  if(!files.length) return [];
+  if(!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+    throw Error("Cloudinary photo upload settings are missing.");
+  }
+  if(files.length > 5) throw Error("Maximum 5 photos are allowed.");
+
+  const out=[];
+  for(const file of files){
+    if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) {
+      throw Error("Only JPG, PNG, WebP, HEIC or HEIF images are allowed.");
+    }
+    if(file.size > 5*1024*1024) {
+      throw Error("Each image must be 5 MB or smaller.");
+    }
+
+    const form=new FormData();
+    form.append("file",file);
+    form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+    form.append("folder",`apna-area/${user.uid}/${listingId}`);
+
+    const response=await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+      {method:"POST",body:form}
+    );
+    const data=await response.json();
+    if(!response.ok || !data.secure_url) {
+      throw Error(data.error?.message || "Cloudinary photo upload failed. Check the Cloud Name and unsigned Upload Preset.");
+    }
+    out.push(data.secure_url);
+  }
+  return out;
+}
+function updateListingFields(){const t=$("type").value;["priceField","ownerField","shopAddressField","providerField","serviceNameField","serviceAddressField"].forEach(id=>$(id).classList.add("hide"));
+ if(t==="Product"){$("priceField").classList.remove("hide");$("nameLabel").textContent="Product / Item Name";$ ("photosLabel").textContent="Product Photos (maximum 5)";$("price").required=true}else{$("price").required=false;$("price").value=""}
+ if(t==="Shop"){$("ownerField").classList.remove("hide");$("shopAddressField").classList.remove("hide");$("nameLabel").textContent="Shop / Business Name";$ ("photosLabel").textContent="Shop Photos (maximum 5)"}
+ if(t==="Service"){$("providerField").classList.remove("hide");$("serviceNameField").classList.remove("hide");$("serviceAddressField").classList.remove("hide");$("nameLabel").textContent="Service Listing Name";$ ("photosLabel").textContent="Work Photos (optional, maximum 5)"}
+}
+$("type").addEventListener("change",updateListingFields);updateListingFields();
+let aaListingPhotoFiles=[],aaEditPhotoFiles=[];
+function aaRenderPhotoPreview(previewId,files){const box=$(previewId);box.innerHTML='';box.style.display='block';box.style.minHeight='38px';const title=document.createElement('div');title.style.cssText='display:block!important;font-weight:800;color:#14532d;padding:8px 0';title.textContent=files.length?`✅ ${files.length} / 5 photos selected`:'No photos selected yet.';box.appendChild(title);const btnId=previewId==='imagePreview'?'chooseListingGallery':'chooseEditGallery';const btn=$(btnId);if(btn)btn.textContent=`🖼️ Gallery (${files.length}/5)`;if(!files.length)return;const row=document.createElement('div');row.className='aa-photo-thumbs';row.style.cssText='display:flex!important;flex-wrap:wrap;gap:10px;margin-top:8px';files.forEach((file,i)=>{const wrap=document.createElement('div');wrap.className='aa-photo-thumb';wrap.style.cssText='width:88px;display:block;text-align:center;background:#fff;padding:4px;border:1px solid #d0d7de;border-radius:10px';const img=document.createElement('img');img.alt=`Selected photo ${i+1}`;img.style.cssText='width:78px;height:76px;object-fit:cover;border-radius:7px;display:block;background:#eee';const cap=document.createElement('small');cap.textContent=`Photo ${i+1}`;cap.style.cssText='display:block;font-size:11px;margin-top:4px;overflow-wrap:anywhere';wrap.append(img,cap);row.appendChild(wrap);const reader=new FileReader();reader.onload=()=>{img.src=reader.result;};reader.onerror=()=>{img.alt='Preview unavailable';cap.textContent=`Photo ${i+1} (${file.name})`;};reader.readAsDataURL(file);});box.appendChild(row)}
+function aaMergeImageFiles(targetId,sourceFiles,previewId,mode){const incoming=Array.from(sourceFiles||[]);if(!incoming.length)return;const files=mode==='listing'?aaListingPhotoFiles:aaEditPhotoFiles;for(const f of incoming){const mime=(f.type||'').toLowerCase();const ext=(f.name.split('.').pop()||'').toLowerCase();if(!(mime.startsWith('image/')||['jpg','jpeg','png','webp','heic','heif'].includes(ext))){alert('Please select a JPG, PNG, or WebP image.');return;}if(f.size>5*1024*1024){alert('Each image must be 5 MB or smaller.');return;}}const merged=[...files];for(const f of incoming){if(!merged.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))merged.push(f);}if(merged.length>5){alert('You can select a maximum of 5 photos.');return;}if(mode==='listing')aaListingPhotoFiles=merged;else aaEditPhotoFiles=merged;aaRenderPhotoPreview(previewId,merged);}
+function aaSetupPhotoPicker(galleryId,cameraId,galleryBtnId,cameraBtnId,previewId,mode){const gallery=$(galleryId),camera=$(cameraId),gbtn=$(galleryBtnId),cbtn=$(cameraBtnId);gbtn.addEventListener('click',()=>gallery.click());cbtn.addEventListener('click',()=>camera.click());gallery.addEventListener('change',()=>{aaMergeImageFiles(galleryId,gallery.files,previewId,mode);gallery.value='';});camera.addEventListener('change',()=>{aaMergeImageFiles(galleryId,camera.files,previewId,mode);camera.value='';});}
+aaSetupPhotoPicker('shopImage','shopCamera','chooseListingGallery','takeListingPhoto','imagePreview','listing');
+aaSetupPhotoPicker('editImage','editCamera','chooseEditGallery','takeEditPhoto','editImagePreview','edit');
+aaRenderPhotoPreview('imagePreview',[]);aaRenderPhotoPreview('editImagePreview',[]);
+$('listingForm').addEventListener('reset',()=>{aaListingPhotoFiles=[];setTimeout(()=>aaRenderPhotoPreview('imagePreview',[]),0)});
+$('editForm').addEventListener('reset',()=>{aaEditPhotoFiles=[];setTimeout(()=>aaRenderPhotoPreview('editImagePreview',[]),0)});
+$("adminOpen").onclick=async()=>{if(!auth){alert("Admin panel requires the published website and Firebase connection.");return}if(!user)return login();try{admin=isOwnerAdminUser(user);if(!admin)throw Error("Administrator permission not granted.");page("adminPage");loadAdmin()}catch(e){alert("Access denied: "+e.message)}};
+$("refreshAdmin").onclick=loadAdmin;
+document.querySelectorAll("[data-admin-go]").forEach(b=>b.addEventListener("click",()=>{const target=$(b.dataset.adminGo);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})}));
+async function loadAdmin(){
+ const box=$("adminRows");
+ $("adminMsg").textContent="";
+ $("revenueTotal").textContent="₹0";
+ $("premiumActive").textContent="0";
+ $("adminPayments").textContent="ابھی کوئی حقیقی ادائیگی ریکارڈ موجود نہیں۔";
+ $("subscriptionRecords").textContent="ابھی کوئی حقیقی subscription record موجود نہیں۔";
+ if(!db||!user||!admin){box.innerHTML='<div class="empty">Access denied.</div>';return}
+ try{
+  if(!isOwnerAdminUser(user))throw Error("Owner Admin UID mismatch.");
+  const [listingSnap,userSnap,reportSnap]=await Promise.all([
+   db.collection("listings").limit(500).get(),
+   db.collection("users").limit(500).get(),
+   db.collection("reports").limit(300).get()
+  ]);
+  const a=listingSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const users=userSnap.docs.map(d=>({id:d.id,...d.data()}));
+  $("totalUsers").textContent=users.length;
+  $("totalShops").textContent=a.filter(x=>String(x.type||"").toLowerCase()==="shop").length;
+  $("totalServices").textContent=a.filter(x=>String(x.type||"").toLowerCase()==="service").length;
+  $("pendingCount").textContent=a.filter(x=>x.status==="pending").length;
+  $("approvedCount").textContent=a.filter(x=>x.status==="approved").length;
+  $("rejectedCount").textContent=a.filter(x=>x.status==="rejected").length;
+  $("featuredActive").textContent=a.filter(x=>x.featured===true).length;
+  $("totalProducts").textContent=a.filter(x=>["useditem","product"].includes(String(x.type||"").toLowerCase())).length;
+  $("totalProperty").textContent=a.filter(x=>String(x.type||"").toLowerCase()==="property").length;
+  $("totalReports").textContent=reportSnap.size;
+  box.innerHTML=a.map(x=>`<div class="adminrow"><div><b>${esc(x.name||"Unnamed listing")}</b><p>${esc(x.type||"")} • ${esc(x.category||"")} • ${esc(x.status||"unknown")}</p><p>${esc([x.city,x.state,x.country].filter(Boolean).join(", "))}</p></div><div>${x.status==="pending"?`<button class="small" data-approve="${esc(x.id)}">Approve</button>`:x.status==="approved"?`<button class="small" data-reject="${esc(x.id)}">Hide / Reject</button>`:`<button class="small" data-approve="${esc(x.id)}">Restore / Publish</button>`}<button class="small" data-delete-listing="${esc(x.id)}">Delete</button></div></div>`).join("")||'<div class="empty">ابھی کوئی لسٹنگ موجود نہیں۔</div>';
+  const businessBox=$("adminBusinesses"), businessSearch=$("adminBusinessSearch"), businessCount=$("adminBusinessCount");
+  function renderAdminBusinesses(){
+   const businessTypes=["shop","business","store"];
+   const businesses=a.filter(x=>businessTypes.includes(String(x.type||"").toLowerCase()));
+   const q=(businessSearch?.value||"").trim().toLowerCase();
+   const filtered=businesses.filter(x=>[x.name,x.category,x.city,x.state,x.country,x.status].some(v=>String(v||"").toLowerCase().includes(q)));
+   if(businessCount)businessCount.textContent=`کل کاروبار: ${businesses.length} | تلاش کے نتائج: ${filtered.length}`;
+   businessBox.innerHTML=filtered.map(x=>`<div class="adminrow"><div><b>${esc(x.name||"Unnamed business")}</b><p>${esc(x.category||"Uncategorized")} • ${esc(x.status||"unknown")}</p><p>${esc([x.city,x.state,x.country].filter(Boolean).join(", "))}</p><p class="hint">Owner: ${esc(x.ownerUid||x.userId||"معلومات دستیاب نہیں")}</p></div><div>${x.status==="pending"?`<button class="small" data-biz-approve="${esc(x.id)}">Approve</button>`:x.status==="approved"?`<button class="small" data-biz-reject="${esc(x.id)}">Hide / Reject</button>`:`<button class="small" data-biz-approve="${esc(x.id)}">Restore / Publish</button>`}<button class="small" data-biz-delete="${esc(x.id)}">Delete</button></div></div>`).join("")||'<div class="empty">اس وقت کوئی کاروباری ریکارڈ نہیں ملا۔</div>';
+   businessBox.querySelectorAll("[data-biz-approve]").forEach(b=>b.onclick=()=>moderate(b.dataset.bizApprove,"approved"));
+   businessBox.querySelectorAll("[data-biz-reject]").forEach(b=>b.onclick=()=>moderate(b.dataset.bizReject,"rejected"));
+   businessBox.querySelectorAll("[data-biz-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("کیا آپ واقعی یہ کاروباری لسٹنگ حذف کرنا چاہتے ہیں؟"))return;try{await db.collection("listings").doc(b.dataset.bizDelete).delete();await loadAdmin()}catch(e){$("adminMsg").textContent="Delete failed: "+e.message+" (Firestore rules چیک کریں۔)"}});
+  }
+  renderAdminBusinesses();
+  if(businessSearch)businessSearch.oninput=renderAdminBusinesses;
+  box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>moderate(b.dataset.approve,"approved"));
+  box.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>moderate(b.dataset.reject,"rejected"));
+  box.querySelectorAll("[data-delete-listing]").forEach(b=>b.onclick=async()=>{if(!confirm("کیا آپ واقعی یہ listing حذف کرنا چاہتے ہیں؟"))return;try{await db.collection("listings").doc(b.dataset.deleteListing).delete();await loadAdmin()}catch(e){$("adminMsg").textContent="Delete failed: "+e.message+" (Firestore rules check کریں۔)"}});
+  function renderTypeListings(targetId, typeName){
+   const target=$(targetId), items=a.filter(x=>{const t=String(x.type||"").toLowerCase();return typeName==="useditem"?(t==="useditem"||t==="product"):t===typeName});
+   target.innerHTML=items.map(x=>`<div class="adminrow"><div><b>${esc(x.name||"Unnamed listing")}</b><p>${esc(x.category||"")} • ${esc(x.status||"unknown")}</p><p>${esc([x.city,x.state,x.country].filter(Boolean).join(", "))}</p></div><div>${x.status==="pending"?`<button class="small" data-type-approve="${esc(x.id)}">Approve</button>`:x.status==="approved"?`<button class="small" data-type-reject="${esc(x.id)}">Hide / Reject</button>`:`<button class="small" data-type-approve="${esc(x.id)}">Restore / Publish</button>`}<button class="small" data-type-delete="${esc(x.id)}">Delete</button></div></div>`).join("")||'<div class="empty">اس قسم میں ابھی کوئی ریکارڈ موجود نہیں۔</div>';
+   target.querySelectorAll("[data-type-approve]").forEach(b=>b.onclick=()=>moderate(b.dataset.typeApprove,"approved"));
+   target.querySelectorAll("[data-type-reject]").forEach(b=>b.onclick=()=>moderate(b.dataset.typeReject,"rejected"));
+   target.querySelectorAll("[data-type-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("کیا آپ واقعی یہ ریکارڈ حذف کرنا چاہتے ہیں؟"))return;try{await db.collection("listings").doc(b.dataset.typeDelete).delete();await loadAdmin()}catch(e){$("adminMsg").textContent="Delete failed: "+e.message}});
+  }
+  renderTypeListings("adminServices","service");
+  renderTypeListings("adminProducts","useditem");
+  renderTypeListings("adminProperty","property");
+  const userBox=$("adminUsers"), userSearch=$("adminUserSearch"), userCount=$("adminUserCount");
+  function renderAdminUsers(){
+   const q=(userSearch?.value||"").trim().toLowerCase();
+   const filtered=users.filter(x=>[x.name,x.email,x.phone,x.id,x.status].some(v=>String(v||"").toLowerCase().includes(q)));
+   if(userCount)userCount.textContent=`کل ${users.length} صارفین — تلاش کے نتائج: ${filtered.length}`;
+   userBox.innerHTML=filtered.map(x=>`<div class="adminrow"><div><b>${esc(x.name||x.email||"Unnamed user")}</b><p>${esc(x.email||"Email not available")} • ${esc(x.phone||"Phone not available")}</p><p>UID: ${esc(x.id)}</p></div><div><span class="badge">${esc(x.status||"registered")}</span> <button type="button" class="small" data-user-view="${esc(x.id)}">تفصیل دیکھیں</button></div></div>`).join("")||'<div class="empty">کوئی صارف نہیں ملا۔</div>';
+   userBox.querySelectorAll("[data-user-view]").forEach(b=>b.onclick=()=>{const x=users.find(u=>u.id===b.dataset.userView);if(!x)return;alert(`User Details\nName: ${x.name||"—"}\nEmail: ${x.email||"—"}\nPhone: ${x.phone||"—"}\nUID: ${x.id}\nStatus: ${x.status||"registered"}\nCountry: ${x.country||"—"}\nState: ${x.state||"—"}\nCity: ${x.city||"—"}`)});
+  }
+  if(userSearch && !userSearch.dataset.bound){userSearch.addEventListener("input",renderAdminUsers);userSearch.dataset.bound="1";}
+  renderAdminUsers();
+  await loadAdminCategories();
+  $("adminReports").innerHTML=reportSnap.docs.map(d=>{const x=d.data();return `<div class="adminrow"><div><b>${esc(x.reason||"Report")}</b><p>${esc(x.details||"")}</p><p>Listing: ${esc(x.listingId||"Not specified")} • ${esc(x.status||"open")}</p></div>${x.status==="resolved"?'<span class="badge">Resolved</span>':`<button class="small" data-report-done="${esc(d.id)}">Mark Resolved</button>`}</div>`}).join("")||'<div class="empty">ابھی کوئی شکایت موجود نہیں۔</div>';
+  $("adminReports").querySelectorAll("[data-report-done]").forEach(b=>b.onclick=async()=>{try{await db.collection("reports").doc(b.dataset.reportDone).update({status:"resolved"});await loadAdmin()}catch(e){$("adminMsg").textContent="Report update failed: "+e.message}});
+  await Promise.all([loadFeaturedAdmin(),loadWithdrawAdmin(),loadLocationAdmin(),loadSimpleAdmin("supportTickets","supportRows"),loadSimpleAdmin("notifications","noticeRows"),loadAdAdmin(),loadApprovals("subscriptionRequests","subscriptionApprovalRows","subscription"),loadApprovals("featuredRequests","featuredApprovalRows","featured"),renderSecurity()]);
+  try{const st=await db.collection("settings").doc("website").get();if(st.exists){const v=st.data();$("setSiteName").value=v.siteName||"Apna Area";$("setSupportEmail").value=v.supportEmail||"";$("setSupportPhone").value=v.supportPhone||"";$("setDefaultCountry").value=v.defaultCountry||"India";$("setAnnouncement").value=v.announcement||""}}catch(e){}
+  try{const ad=await db.collection("settings").doc("adsense").get();if(ad.exists){$("adsenseStatus").value=ad.data().status||"Not connected";$("adsenseNote").value=ad.data().note||""}}catch(e){}
+ }catch(e){
+  box.innerHTML='<div class="empty">Admin data load نہیں ہو سکا۔ Owner Admin UID اور Firestore Rules چیک کریں۔</div>';
+  $("adminMsg").textContent=e.message;
+ }
+}
+async function moderate(id,status){
+ try{
+  if(!db||!auth)throw Error("Firebase connection unavailable.");
+  if(!isOwnerAdminUser(user))throw Error("Owner Admin UID mismatch.");
+  await db.collection("listings").doc(id).update({status,moderatedBy:user.uid,moderatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await loadAdmin();
+ }catch(e){$("adminMsg").textContent=e.message+" (Firestore rules بھی چیک کریں۔)"}
+}
+fill("editCategory",[...new Set([...serviceList,...businessList,...productList,"Residential Plot","Commercial Plot","Agricultural Land","House for Sale","Apartment / Flat","Shop for Sale","Office for Sale","Warehouse"])],"Choose category");
+$("editType").addEventListener("change",()=>{const map=window.apnaBaseCategories||{Service:serviceList,Shop:businessList,UsedItem:productList,Property:["Residential Plot","Commercial Plot","Agricultural Land","House for Sale","Apartment / Flat","Shop for Sale","Office for Sale","Warehouse","Other"]};fill("editCategory",map[$("editType").value]||[],"Choose category")});
+$("loginOpen").onclick=()=>{if(!user){login();return}page("profilePage");loadProfile()};
+$("refreshMine").onclick=loadProfile;
+async function loadProfile(){if(!user){$("profileInfo").textContent="Please sign in to view your account.";return}const email=user.email||"Email not available",name=user.displayName||"Name not available",initial=(name||email).charAt(0).toUpperCase()||"?",photo=user.photoURL||"";$("profileInfo").innerHTML=`${photo?`<img src="${esc(photo)}" alt="Profile photo" style="width:64px;height:64px;border-radius:50%;object-fit:cover;margin-right:12px">`:`<span class="email-initial">${esc(initial)}</span>`}<span class="profile-email-text"><b>${esc(name)}</b><br>${esc(email)}<br><small>UID: ${esc(user.uid)}</small></span>`;if(!db)return;try{let snap=await db.collection("listings").where("ownerUid","==",user.uid).get(),a=[];snap.forEach(d=>a.push({id:d.id,...d.data()}));$("myListings").innerHTML=a.map(x=>`<div class="adminrow"><div><b>${esc(x.name)}</b><p>${esc(x.type)} • ${esc(x.category)} • Status: ${esc(x.status)}</p><p>${esc([x.area,x.city,x.state,x.country].filter(Boolean).join(", "))}</p></div><div><button class="small" data-edit="${esc(x.id)}">Edit</button> <button class="small" data-delete-own="${esc(x.id)}">Delete</button></div></div>`).join("")||'<div class="empty">You have not added any listings yet.</div>';$("myListings").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editListing(b.dataset.edit));$("myListings").querySelectorAll("[data-delete-own]").forEach(b=>b.onclick=async()=>{if(!user||!db)return;const id=b.dataset.deleteOwn;if(!confirm("Delete this listing permanently? This cannot be undone."))return;b.disabled=true;try{const ref=db.collection("listings").doc(id),snap=await ref.get();if(!snap.exists)throw Error("This listing no longer exists.");if(snap.data().ownerUid!==user.uid)throw Error("You can delete only your own listings.");await ref.delete();$("profileMsg").textContent="Your listing has been deleted.";await loadProfile();}catch(e){$("profileMsg").textContent="Could not delete listing: "+e.message;}finally{b.disabled=false;}})}catch(e){$("profileMsg").textContent="Could not load your listings: "+e.message}}
+function aaToggleEditUsedCategory(){const c=$("editCategory").value,m=c==="Old Mobile",l=c==="Old Laptop",car=c==="Used Car",bike=c==="Used Bike",v=car||bike;const show=(id,on)=>$(id).classList.toggle("hide",!on);show("editUsedKmField",v);show("editUsedProcessorField",l);show("editUsedRamField",m||l);show("editUsedStorageField",m||l);show("editUsedEngineField",car);show("editUsedCCField",bike);show("editUsedFuelField",v);show("editUsedTransmissionField",car);show("editUsedConditionField",!v||m||l);}
+$("editCategory").addEventListener("change",aaToggleEditUsedCategory);
+async function editListing(id){try{const d=await db.collection("listings").doc(id).get();if(!d.exists)throw Error("Listing not found");const x=d.data();if(x.ownerUid!==user.uid)throw Error("Not your listing");$("editId").value=id;$("editType").value=x.type||"Shop";const editCatMap=window.apnaBaseCategories||{};fill("editCategory",editCatMap[$("editType").value]||[],"Choose category");$("editCategory").value=x.category||"";$("editName").value=x.name||"";$("editPhone").value=x.phone||"";$("editDescription").value=x.description||"";$("editCountry").value=x.country||"";$("editState").value=x.state||"";$("editCity").value=x.city||"";$("editArea").value=x.area||"";$("editListingAddress").value=x.listingAddress||"";$("editMap").value=x.mapUrl||"";$("editWhatsapp").value=x.whatsapp||"";$("editPrice").value=x.price??"";$("editContactName").value=x.ownerName||x.providerName||"";$("editBusinessAddress").value=x.shopAddress||x.serviceAddress||"";$("editServiceName").value=x.serviceName||"";$("editPropertySize").value=x.propertySize??"";$("editPropertyUnit").value=x.propertyUnit||"Square Feet";$("editBedrooms").value=x.bedrooms??"";$("editBathrooms").value=x.bathrooms??"";$("editPropertyKind").value=x.propertyKind||"";$("editPropertyExtraInfo").value=x.propertyExtraInfo||"";$("aaEditPropertyFields").classList.toggle("hide",x.type!=="Property");$("aaEditUsedFields").classList.toggle("hide",x.type!=="UsedItem");$("editUsedBrand").value=x.usedBrand||"";$("editUsedModel").value=x.usedModel||"";$("editUsedYear").value=x.usedYear??"";$("editUsedKm").value=x.usedKm??"";$("editUsedProcessor").value=x.usedProcessor||"";$("editUsedRam").value=x.usedRam||"";$("editUsedStorage").value=x.usedStorage||"";$("editUsedEngine").value=x.usedEngine||"";$("editUsedCC").value=x.usedCC??"";$("editUsedFuel").value=x.usedFuel||"";$("editUsedTransmission").value=x.usedTransmission||"";$("editUsedCondition").value=x.usedCondition||"";aaToggleEditUsedCategory();$("editServiceRadius").value=String(x.serviceRadiusKm||30);aaEditLat=Number.isFinite(x.listingLat)?x.listingLat:(Number.isFinite(x.serviceLat)?x.serviceLat:null);aaEditLng=Number.isFinite(x.listingLng)?x.listingLng:(Number.isFinite(x.serviceLng)?x.serviceLng:null);$("editGeoMsg").textContent=aaEditLat!==null?"Saved work location is available. You can update it below.":"Please add your work location to receive nearby requests.";page("editPage")}catch(e){alert(e.message)}}
+
+$("editForm").onsubmit=async e=>{e.preventDefault();if(!user||!db)return;const id=$("editId").value;try{const ref=db.collection("listings").doc(id),d=await ref.get();if(!d.exists||d.data().ownerUid!==user.uid)throw Error("Permission denied");const old=d.data(),files=[...aaEditPhotoFiles];if(files.length>5)throw Error("Maximum 5 photos are allowed.");const type=$("editType").value;if(type==="Property"&&Number($("editPropertySize").value)<=0)throw Error("Please enter the property size / area.");if(type==="Service"&&(!Number.isFinite(aaEditLat)||!Number.isFinite(aaEditLng)))throw Error("Please add a work location for the service provider.");let update={type,category:$("editCategory").value,name:$("editName").value.trim(),phone:$("editPhone").value.trim(),description:$("editDescription").value.trim(),country:$("editCountry").value.trim(),state:$("editState").value.trim(),city:$("editCity").value.trim(),area:$("editArea").value.trim(),listingAddress:$("editListingAddress").value.trim(),listingLat:aaEditLat,listingLng:aaEditLng,mapUrl:$("editMap").value.trim()||(Number.isFinite(aaEditLat)&&Number.isFinite(aaEditLng)?`https://www.google.com/maps?q=${aaEditLat},${aaEditLng}`:""),whatsapp:$("editWhatsapp").value.trim(),price:["UsedItem","Property"].includes(type)?Number($("editPrice").value):null,ownerName:type==="Shop"?$("editContactName").value.trim():"",providerName:type==="Service"?$("editContactName").value.trim():"",serviceName:type==="Service"?$("editServiceName").value.trim():"",shopAddress:type==="Shop"?$("editBusinessAddress").value.trim():"",serviceAddress:type==="Service"?$("editBusinessAddress").value.trim():"",serviceRadiusKm:type==="Service"?Number($("editServiceRadius").value||30):null,serviceLat:type==="Service"?aaEditLat:null,serviceLng:type==="Service"?aaEditLng:null,propertySize:type==="Property"&&$("editPropertySize").value?Number($("editPropertySize").value):null,propertyUnit:type==="Property"?$("editPropertyUnit").value:"",bedrooms:type==="Property"&&$("editBedrooms").value?Number($("editBedrooms").value):null,bathrooms:type==="Property"&&$("editBathrooms").value?Number($("editBathrooms").value):null,propertyKind:type==="Property"?$("editPropertyKind").value.trim():"",propertyExtraInfo:type==="Property"?$("editPropertyExtraInfo").value.trim():"",usedBrand:type==="UsedItem"?$("editUsedBrand").value.trim():"",usedModel:type==="UsedItem"?$("editUsedModel").value.trim():"",usedYear:type==="UsedItem"&&$("editUsedYear").value?Number($("editUsedYear").value):null,usedKm:type==="UsedItem"&&$("editUsedKm").value?Number($("editUsedKm").value):null,usedProcessor:type==="UsedItem"?$("editUsedProcessor").value.trim():"",usedRam:type==="UsedItem"?$("editUsedRam").value.trim():"",usedStorage:type==="UsedItem"?$("editUsedStorage").value.trim():"",usedEngine:type==="UsedItem"?$("editUsedEngine").value.trim():"",usedCC:type==="UsedItem"&&$("editUsedCC").value?Number($("editUsedCC").value):null,usedFuel:type==="UsedItem"?$("editUsedFuel").value:"",usedTransmission:type==="UsedItem"?$("editUsedTransmission").value:"",usedCondition:type==="UsedItem"?$("editUsedCondition").value:"",status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(files.length){const photos=await uploadApnaAreaImages(files,id);update.photos=photos;update.imageUrls=photos;update.imageUrl=photos[0]||""}else{update.photos=old.photos||old.imageUrls||[];update.imageUrls=update.photos;update.imageUrl=old.imageUrl||update.photos[0]||""}await ref.update(update);$("editMsg").textContent="Your changes have been saved and published.";setTimeout(()=>{page("profilePage");loadProfile()},1000)}catch(err){$("editMsg").textContent=err.message+" (Check Firestore Rules and the Cloudinary Upload Preset.)"}};
+$("reportOpen").onclick=()=>{if(!user){login();$("loginMsg").textContent="Sign in to submit a report.";return}page("reportPage")};
+$("supportForm").onsubmit=async e=>{e.preventDefault();if(!user||!db){$("supportMsg").textContent="Please sign in first and check the Firebase connection.";return}const subject=$("supportSubject").value.trim(),message=$("supportMessage").value.trim();if(!subject||!message)return;try{await db.collection("supportTickets").add({ownerUid:user.uid,userName:user.displayName||"",userEmail:user.email||"",subject,message,status:"open",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("supportMsg").textContent="Your message has been sent to the Support team.";e.target.reset()}catch(err){$("supportMsg").textContent="Could not save message: "+err.message}};
+$("reportForm").onsubmit=async e=>{e.preventDefault();if(!user||!db){$("reportMsg").textContent="Please sign in and connect Firebase.";return}try{await db.collection("reports").add({ownerUid:user.uid,reason:$("reportReason").value,listingId:$("reportListing").value.trim(),details:$("reportDetails").value.trim(),status:"open",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("reportMsg").textContent="Your report has been submitted.";e.target.reset()}catch(err){$("reportMsg").textContent="Report failed: "+err.message+" Check Firestore rules."}};
+document.querySelectorAll("[data-static]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=a.dataset.static;const content={about:"Apna Area is an open marketplace. Independent sellers and service providers publish their own listings; Apna Area does not own their shops or inventory.",contact:"Contact: Please add your official support email and phone number before publishing.",privacy:"Privacy Policy: Apna Area uses account and listing information to operate the marketplace. Publish a complete policy describing data collection, storage, sharing, retention and user rights before launch.",terms:"Terms: Sellers are responsible for their listings, products, services, prices and lawful conduct. Users should verify sellers before making payments. Publish reviewed legal terms before launch."};$("detail").innerHTML=`<h2>${t[0].toUpperCase()+t.slice(1)}</h2><p>${esc(content[t])}</p>`;page("detailPage")});
+
+
+// Admin modules 9 and 11-21. All writes require a refreshed Firebase admin custom claim.
+async function adminGuard(){if(!db||!user)throw Error("Firebase sign-in/database unavailable.");if(!isOwnerAdminUser(user))throw Error("Owner Admin UID mismatch.");return true}
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+async function adminCollection(name,limit=200){await adminGuard();const snap=await db.collection(name).limit(limit).get();return snap.docs.map(d=>({id:d.id,...d.data()}))}
+function adminRows(id,items,render){const el=$(id);if(!el)return;el.innerHTML=items.length?items.map(render).join(""):'<div class="empty">کوئی ریکارڈ موجود نہیں۔</div>'}
+async function loadAdminCategories(){
+ const box=$("adminCategories");
+ try{
+  const snap=await db.collection("categories").orderBy("createdAt","desc").limit(200).get();
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  box.innerHTML=rows.map(x=>`<span class="chip">${esc(x.type)}: ${esc(x.name)} ${x.active===false?"(Inactive)":""} <button type="button" class="small" data-category-toggle="${esc(x.id)}" data-active="${x.active===false?"false":"true"}">${x.active===false?"Activate":"Disable"}</button></span>`).join("")||"<span class=hint>ابھی کوئی اضافی کیٹیگری نہیں۔ بنیادی کیٹیگریز فارم میں پہلے سے موجود ہیں۔</span>";
+  box.querySelectorAll("[data-category-toggle]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection("categories").doc(b.dataset.categoryToggle).update({active:b.dataset.active==="false",updatedAt:ts(),updatedBy:user.uid});await loadAdminCategories()}catch(e){$("categoryAdminMsg").textContent=e.message}});
+ }catch(e){box.textContent="Categories load نہیں ہوئیں: "+e.message}
+}
+$("addCategoryBtn").onclick=async()=>{const msg=$("categoryAdminMsg"),name=$("newCategoryName").value.trim(),type=$("newCategoryType").value;if(!name){msg.textContent="Category name درج کریں۔";return}try{await adminGuard();const existing=await db.collection("categories").where("type","==",type).limit(200).get();if(existing.docs.some(d=>String(d.data().nameLower||d.data().name||"").toLowerCase()===name.toLowerCase()))throw Error("یہ کیٹیگری پہلے سے موجود ہے۔");await db.collection("categories").add({type,name,nameLower:name.toLowerCase(),active:true,createdAt:ts(),createdBy:user.uid});$("newCategoryName").value="";msg.textContent="کیٹیگری محفوظ ہوگئی۔ یہ Add Listing کے انتخاب میں شامل ہو جائے گی۔";await loadAdminCategories()}catch(e){msg.textContent=e.message}};
+async function loadFeaturedAdmin(){try{const a=await adminCollection("listings");const f=a.filter(x=>x.featured===true||x.isFeatured===true);adminRows("featuredActiveRows",f,x=>`<div class="adminrow"><div><b>${esc(x.name||"Listing")}</b><p>${esc(x.category||"")} • ${esc(x.featuredUntil||"مدت درج نہیں")}</p><p>${esc(x.id)}</p></div><button class="small" data-unfeature="${esc(x.id)}">Remove Featured</button></div>`);document.querySelectorAll("[data-unfeature]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection("listings").doc(b.dataset.unfeature).update({featured:false,isFeatured:false,featuredUntil:null,featuredUpdatedAt:ts(),featuredUpdatedBy:user.uid});loadFeaturedAdmin()}catch(e){alert(e.message)}})}catch(e){$("featuredActiveRows").textContent=e.message}}
+async function loadWithdrawAdmin(){try{const a=await adminCollection("withdrawRequests");let pending=0,paid=0; a.forEach(x=>{const n=Number(x.amount)||0;if(x.status==="pending")pending+=n;if(x.status==="paid")paid+=n});$("withdrawAvailable").textContent="₹0";$("withdrawPending").textContent="₹"+pending.toLocaleString("en-IN");$("withdrawPaid").textContent="₹"+paid.toLocaleString("en-IN");adminRows("withdrawRows",a,x=>`<div class="adminrow"><div><b>${esc(x.name||x.ownerUid||"User")}</b><p>₹${esc(x.amount||0)} • ${esc(x.status||"pending")} • ${esc(x.paymentMethod||"Method not provided")}</p><p>${esc(x.id)} • ${esc(x.transactionRef||"")}</p></div><div><button class="small" data-withdraw-status="processing" data-id="${esc(x.id)}">Processing</button><button class="small" data-withdraw-status="paid" data-id="${esc(x.id)}">Mark Paid</button><button class="small" data-withdraw-status="rejected" data-id="${esc(x.id)}">Reject</button></div></div>`);document.querySelectorAll("[data-withdraw-status]").forEach(b=>b.onclick=async()=>{if(!confirm("کیا آپ Withdraw status تبدیل کرنا چاہتے ہیں؟ ادائیگی صرف حقیقتاً ادا ہونے پر Paid کریں۔"))return;try{await adminGuard();await db.collection("withdrawRequests").doc(b.dataset.id).update({status:b.dataset.withdrawStatus,reviewedBy:user.uid,reviewedAt:ts()});loadWithdrawAdmin()}catch(e){alert(e.message)}})}catch(e){$("withdrawRows").textContent=e.message}}
+async function loadLocationAdmin(){try{const a=await adminCollection("locationCatalog");adminRows("adminLocationRows",a,x=>`<div class="adminrow"><div><b>${esc(x.country)} / ${esc(x.state)} / ${esc(x.city)}</b></div><button class="small" data-loc-del="${esc(x.id)}">Delete</button></div>`);document.querySelectorAll("[data-loc-del]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection("locationCatalog").doc(b.dataset.locDel).delete();loadLocationAdmin()}catch(e){alert(e.message)}})}catch(e){$("adminLocationRows").textContent=e.message}}
+async function loadSimpleAdmin(col,id){try{const a=await adminCollection(col);adminRows(id,a,x=>`<div class="adminrow"><div><b>${esc(x.title||x.subject||x.name||x.userName||"Record")}</b><p>${esc(x.message||x.body||x.details||x.status||"")}</p><p>${esc(x.ownerUid||x.userId||x.id)}</p></div><button class="small" data-ticket-done="${esc(x.id)}" data-col="${esc(col)}">Mark Resolved</button></div>`);$(id).querySelectorAll("[data-ticket-done]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection(col).doc(b.dataset.ticketDone).update({status:"resolved",resolvedBy:user.uid,resolvedAt:ts()});loadSimpleAdmin(col,id)}catch(e){alert(e.message)}})}catch(e){$(id).textContent=e.message}}
+async function loadAdAdmin(){try{const a=await adminCollection("adPlacements");adminRows("adRows",a,x=>`<div class="adminrow"><div><b>${esc(x.placement)}</b><p>${esc(x.type)} • ${x.enabled?"Enabled configuration":"Disabled"} • Slot: ${esc(x.slotId||"—")}</p></div><button class="small" data-ad-del="${esc(x.id)}">Delete</button></div>`);document.querySelectorAll("[data-ad-del]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection("adPlacements").doc(b.dataset.adDel).delete();loadAdAdmin()}catch(e){alert(e.message)}})}catch(e){$("adRows").textContent=e.message}}
+async function loadApprovals(col,id,kind){try{const a=await adminCollection(col);adminRows(id,a,x=>`<div class="adminrow"><div><b>${esc(x.planName||x.listingName||x.name||kind+" request")}</b><p>UID: ${esc(x.ownerUid||x.userId||"—")} • Amount: ₹${esc(x.amount||0)}</p><p>Listing: ${esc(x.listingId||"—")} • Ref: ${esc(x.transactionRef||"—")} • Status: ${esc(x.status||"pending")}</p></div><div><button class="small" data-verify="${esc(x.id)}" data-col="${esc(col)}" data-kind="${kind}">Payment Verified</button><button class="small" data-approve-request="${esc(x.id)}" data-col="${esc(col)}" data-kind="${kind}">Approve</button><button class="small" data-reject-request="${esc(x.id)}" data-col="${esc(col)}">Reject</button></div></div>`);$(id).querySelectorAll("[data-verify]").forEach(b=>b.onclick=async()=>{if(!confirm("کیا آپ نے اپنے بینک/گیٹ وے میں اصل رقم وصول ہونے کی تصدیق کر لی ہے؟"))return;try{await adminGuard();await db.collection(col).doc(b.dataset.verify).update({paymentVerified:true,paymentVerifiedBy:user.uid,paymentVerifiedAt:ts()});loadApprovals(col,id,kind)}catch(e){alert(e.message)}});$(id).querySelectorAll("[data-approve-request]").forEach(b=>b.onclick=async()=>{try{await adminGuard();const ref=db.collection(col).doc(b.dataset.approveRequest),snap=await ref.get();if(!snap.exists)throw Error("Request not found");const x=snap.data();if(x.paymentVerified!==true)throw Error("پہلے Payment Verified کریں۔");const until=new Date(Date.now()+30*86400000);if(kind==="subscription"){await ref.update({status:"approved",approvedBy:user.uid,approvedAt:ts()});await db.collection("users").doc(x.ownerUid||x.userId).set({premium:true,premiumPlan:x.planName||"Monthly Premium",premiumUntil:firebase.firestore.Timestamp.fromDate(until)},{merge:true})}else{await ref.update({status:"approved",approvedBy:user.uid,approvedAt:ts()});await db.collection("listings").doc(x.listingId).update({featured:true,isFeatured:true,featuredUntil:firebase.firestore.Timestamp.fromDate(until),featuredUpdatedBy:user.uid,featuredUpdatedAt:ts()})}loadApprovals(col,id,kind)}catch(e){alert(e.message+" (Firestore rules/records check کریں۔)")}});$(id).querySelectorAll("[data-reject-request]").forEach(b=>b.onclick=async()=>{try{await adminGuard();await db.collection(col).doc(b.dataset.rejectRequest).update({status:"rejected",rejectedBy:user.uid,rejectedAt:ts()});loadApprovals(col,id,kind)}catch(e){alert(e.message)}})}catch(e){$(id).textContent=e.message}}
+function bindAdminExtras(){
+ $("refreshFeatured").onclick=loadFeaturedAdmin;$("refreshWithdraw").onclick=loadWithdrawAdmin;
+ $("addAdminLocation").onclick=async()=>{try{await adminGuard();const country=$("locCountry").value.trim(),state=$("locState").value.trim(),city=$("locCity").value.trim();if(!country||!state||!city)throw Error("Country, State اور City درج کریں۔");await db.collection("locationCatalog").add({country,state,city,createdAt:ts(),createdBy:user.uid});$("locCity").value="";loadLocationAdmin()}catch(e){alert(e.message)}};
+ $("sendAdminNotice").onclick=async()=>{try{await adminGuard();const title=$("noticeTitle").value.trim(),message=$("noticeBody").value.trim();if(!title||!message)throw Error("Title اور Message ضروری ہیں۔");await db.collection("notifications").add({targetUid:$("noticeTarget").value.trim()||null,title,message,createdBy:user.uid,createdAt:ts(),channel:"in-app",status:"saved"});$("noticeTitle").value=$("noticeBody").value="";loadSimpleAdmin("notifications","noticeRows");alert("Notification record محفوظ ہوگیا۔ Push notification نہیں بھیجی گئی۔")}catch(e){alert(e.message)}};
+ $("saveAdminSettings").onclick=async()=>{try{await adminGuard();await db.collection("settings").doc("website").set({siteName:$("setSiteName").value.trim(),supportEmail:$("setSupportEmail").value.trim(),supportPhone:$("setSupportPhone").value.trim(),defaultCountry:$("setDefaultCountry").value.trim(),announcement:$("setAnnouncement").value.trim(),updatedAt:ts(),updatedBy:user.uid},{merge:true});$("settingsMsg").textContent="Settings محفوظ ہوگئیں۔"}catch(e){$("settingsMsg").textContent=e.message}};
+ $("saveAdPlacement").onclick=async()=>{try{await adminGuard();await db.collection("adPlacements").add({placement:$("adPlacement").value,type:$("adType").value,slotId:$("adSlot").value.trim(),enabled:$("adEnabled").value==="true",updatedAt:ts(),updatedBy:user.uid});loadAdAdmin()}catch(e){alert(e.message)}};
+ $("saveAdsenseStatus").onclick=async()=>{try{await adminGuard();await db.collection("settings").doc("adsense").set({status:$("adsenseStatus").value,note:$("adsenseNote").value.trim(),updatedAt:ts(),updatedBy:user.uid},{merge:true});$("adsenseMsg").textContent="Status note محفوظ ہوگیا۔ یہ Google approval نہیں ہے۔"}catch(e){$("adsenseMsg").textContent=e.message}};
+ $("refreshSec").onclick=renderSecurity;$("adminSignOut").onclick=()=>auth&&auth.signOut();
+}
+async function renderSecurity(){if(!user){$("secEmail").textContent="Signed out";$("secClaim").textContent="No session";return}$("secEmail").textContent=user.email||user.phoneNumber||"Signed in";$("secUid").textContent=user.uid;try{const t=await user.getIdTokenResult(true);$("secClaim").textContent=isOwnerAdminUser(user)?"Owner Admin permission active":"Not the Owner Admin account"}catch(e){$("secClaim").textContent="Could not verify"}}
+// Keep category-specific edit fields visible when the listing type changes.
+const editTypeControl=document.getElementById("editType");
+if(editTypeControl){editTypeControl.addEventListener("change",()=>{const f=document.getElementById("aaEditPropertyFields");if(f)f.classList.toggle("hide",editTypeControl.value!=="Property");});}
+bindAdminExtras();
+
+$("locText").textContent="Showing sample listings — select a location to filter";
+if(!db){const n=document.createElement("p");n.className="hint";n.style.textAlign="center";n.textContent="Preview mode: sample shops are shown. Sign-in and live listings need an internet-connected published website.";$("home").insertBefore(n,$("home").children[1]);}
+loadHome();
+</script>
+<!-- Firebase security rules are supplied separately as firestore.rules in the deployment package. Cloudinary API Secret must never be placed in this public HTML. -->
+<!-- Listing photos in this build use Cloudinary. Keep Cloudinary API Secret private; only the unsigned upload preset is used in the browser. -->
+
+<script>
+// Apna Area marketplace upgrade: remove demo data, add four real marketplace pillars,
+// service requests, property fields, multilingual UI controls and country currency display.
+(function(){
+ const style=document.createElement('style');style.textContent=`.aa-photo-thumbs{display:flex!important;flex-wrap:wrap!important;gap:10px!important}.aa-photo-thumb img{display:block!important;visibility:visible!important;opacity:1!important}.file-source-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.photo-pick-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.photo-pick-actions .btn{min-height:44px}.global-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 0;max-width:1150px;padding:0 15px}.global-tools select{max-width:190px;background:#fff}.pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.pillar{border:1px solid #dce7f3;border-radius:16px;background:white;padding:17px 10px;text-align:center;font-weight:900;color:#143d8d;box-shadow:0 8px 20px #123b7010}.pillar b{display:block;font-size:30px;margin-bottom:6px}.field-help{font-size:12px;color:#68778d;margin-top:4px}@media(max-width:650px){.pillar-grid{grid-template-columns:repeat(2,1fr)}}`;
+ document.head.appendChild(style);
+ const header=document.querySelector('header');
+ const tools=document.createElement('div');tools.className='global-tools';tools.innerHTML=`<label style="margin:auto 0">Language <select id="aaLanguage"><option value="en">English</option></select></label><label style="margin:auto 0">Currency <select id="aaCurrency"><option value="auto">Auto by country</option><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="AED">AED (UAE Dirham)</option><option value="SAR">SAR ﷼</option><option value="PKR">PKR ₨</option><option value="BDT">BDT ৳</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option><option value="EUR">EUR €</option></select></label>`;
+ const shortcuts=document.querySelector('.home-shortcuts');if(shortcuts)shortcuts.insertAdjacentElement('afterend',tools);else header.insertAdjacentElement('afterend',tools);
+ const home=document.getElementById('home');
+ // Removed the duplicate four large category tiles; detailed circular categories appear below the search bar.
+ // Remove the old demo/sample experience entirely.
+ window.allListings=async function(){
+   let a=[];window.apnaListingReadErrors=[];if(!db){window.apnaListingReadErrors.push('Firebase is not connected');return a;}
+   // Public listing reads use only approved records, matching the unchanged Firestore Rules.
+   // Each query is isolated so one permission/index error does not hide the other status.
+   for(const status of ['approved']){
+     try{const snap=await db.collection('listings').where('status','==',status).limit(100).get();
+       snap.forEach(d=>{if(!a.some(x=>x.id===d.id))a.push({id:d.id,...d.data()})});
+     }catch(e){window.apnaListingReadErrors.push(status+': '+(e.code||e.message));console.warn('Could not load '+status+' listings:',e.code||e.message)}
+   }
+   return a;
+ };
+ window.draw=function(target,items){target.innerHTML=items.length?items.map(x=>{const pics=x.photos&&x.photos.length?x.photos:[x.imageUrl].filter(Boolean);const currency=money(x.price,x.currencyCode);const pending=false;return `<article class="listing" role="button" tabindex="0" data-card="${esc(x.id)}" style="cursor:pointer"><div class="art">${pics[0]?`<img src="${esc(pics[0])}" alt="${esc(x.name)}" loading="lazy">`:iconFor(x.type)}</div><div class="body"><span class="badge">${pending?'⏳ Pending Admin Review':esc(typeLabel(x.type))}</span><h3>${esc(x.name||'Untitled listing')}</h3><p>${esc(x.category||'')}</p>${x.price!=null?`<p><b>${esc(currency)}</b></p>`:''}<p>📍 ${esc([x.area,x.city,x.state,x.country].filter(Boolean).join(', '))}</p><p>${esc((x.description||'').slice(0,130))}</p><button class="small" type="button" data-detail="${esc(x.id)}">View Details</button>${!pending&&x.phone?`<a class="small" href="tel:${esc(x.phone)}" data-nocard>☎ Call Now</a>`:''}${!pending&&x.whatsapp?`<a class="small" href="https://wa.me/${esc(internationalPhone(x.whatsapp,x.country))}" target="_blank" rel="noopener" data-nocard>WhatsApp</a>`:''}</div></article>`}).join(''):'<div class="empty">No listings found. Published listings will appear here after successful submission.</div>';
+ target.querySelectorAll('[data-card]').forEach(card=>{const go=e=>{if(e.target.closest('[data-nocard]'))return;detail(items.find(x=>x.id===card.dataset.card))};card.addEventListener('click',go);card.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(e)}})});
+ target.querySelectorAll('[data-detail]').forEach(b=>b.onclick=e=>{e.stopPropagation();detail(items.find(x=>x.id===b.dataset.detail))});};
+ window.loadHome=async function(){const a=await allListings(),c=$('country').value,s=$('state').value,t=$('city').value;draw($('homeResults'),a.filter(x=>(!c||String(x.country||'').toLowerCase().includes(c.toLowerCase()))&&(!s||String(x.state||'').toLowerCase().includes(s.toLowerCase()))&&(!t||String([x.city,x.area].filter(Boolean).join(' ')).toLowerCase().includes(t.toLowerCase()))).slice(0,16));$('locText').textContent=[t,s,c].filter(Boolean).join(', ')||'Select your location';};
+ window.search=async function(q){q=String(q||'').trim();page('resultsPage');$('resultTitle').textContent=q?`Results for: ${q}`:'Search Results';$('resultLoc').textContent=[$('city').value,$('state').value,$('country').value].filter(Boolean).join(', ');$('resultCards').innerHTML='<div class="empty">Searching listings...</div>';try{let a=await allListings();if(!a.length&&window.apnaListingReadErrors?.length)throw Error('Firebase Firestore Rules are not allowing this request: '+window.apnaListingReadErrors.join(' / '));const norm=v=>String(v||'').trim().toLowerCase(),c=norm($('country').value),s=norm($('state').value),t=norm($('city').value);a=a.filter(x=>(!c||norm(x.country).includes(c))&&(!s||norm(x.state).includes(s))&&(!t||[x.city,x.area].some(v=>norm(v).includes(t))));if(['Shop','Businesses'].includes(q))a=a.filter(x=>x.type==='Shop');else if(['Service','Services'].includes(q))a=a.filter(x=>x.type==='Service');else if(['UsedItem','Used Items','Buy & Sell'].includes(q))a=a.filter(x=>x.type==='UsedItem');else if(q==='Property')a=a.filter(x=>x.type==='Property');else if(q)a=a.filter(x=>[x.name,x.type,x.category,x.description,x.city,x.area,x.listingAddress,x.usedBrand,x.usedModel].some(v=>norm(v).includes(norm(q))));draw($('resultCards'),a)}catch(e){console.error(e);$('resultCards').innerHTML='<div class="empty">Search failed: '+esc(e.message||'Firebase error')+'</div>'}};
+ // Four types only. Product means pre-owned items; no new-product checkout.
+ const type=$('type');type.innerHTML=`<option value="Service">Services — call a professional home</option><option value="Shop">Shops & Businesses — promote your shop</option><option value="UsedItem">Used Items — sell pre-owned goods</option><option value="Property">Property — sell plot, house or land</option>`;
+ $('editType').innerHTML=type.innerHTML;
+ const categories={Service:['AC Repair','Refrigerator Repair','Washing Machine Repair','Electrician','Plumber','Carpenter','Painter','Home Cleaning','Pest Control','Mobile Repair','Computer Repair','Car Repair','Bike Repair','Electric Vehicle Repair','Driver','Beauty & Salon','Home Tutor','Packers & Movers','RO Water Purifier Repair','CCTV Installation','Solar Panel Service','Other'],Shop:['Restaurant','Cafe','Bakery','Grocery & Supermarket','Clothing & Fashion','Shoes & Footwear','Mobile Shop','Computer & Electronics','Appliances','Cosmetics & Beauty','Jewellery & Watches','Furniture & Home Decor','Medical & Pharmacy','Hotel & Guest House','Gym & Fitness','Books & Stationery','Automobile Showroom','Toys & Kids Store','Hardware & Building Material','Flowers & Gifts','Pet Shop','Other'],UsedItem:['Old Mobile','Old Laptop','Old Electronics','Old Refrigerator','Old AC','Old Washing Machine','Used Car','Used Bike','Electric Vehicle','Furniture','Home Appliances','Other'],Property:['Residential Plot','Commercial Plot','Agricultural Land','House for Sale','Apartment / Flat','Shop for Sale','Office for Sale','Warehouse','Other']};
+ const cat=$('category');function setCategories(){const a=categories[type.value]||[];cat.innerHTML='<option value="">Choose category</option>'+a.map(x=>`<option>${esc(x)}</option>`).join('');}
+ type.addEventListener('change',()=>{setCategories();toggleFields()});setCategories();
+ window.apnaBaseCategories=categories;
+ window.apnaLoadCustomCategories=async function(){if(!db)return;try{const snap=await db.collection('categories').where('active','==',true).limit(200).get();const extra=snap.docs.map(d=>d.data());for(const row of extra){if(row.type&&row.name&&categories[row.type]&&!categories[row.type].includes(row.name))categories[row.type].push(row.name)}setCategories();const selected=$('editType')?.value||'Shop';const editCats=categories[selected]||[];if($('editCategory'))$('editCategory').innerHTML='<option value="">Choose category</option>'+editCats.map(x=>`<option>${esc(x)}</option>`).join('')}catch(e){console.warn('Custom categories unavailable',e)}};
+ if(user&&db)window.apnaLoadCustomCategories();
+ // Add structured property details and shop menu / brand information.
+ const form=$('listingForm'),grid=form.querySelector('.formgrid');
+ const extra=document.createElement('div');extra.id='aaExtraFields';extra.className='full';extra.innerHTML=`<div id="aaShopExtra" class="field hide"><label>Business opening hours</label><input id="aaShopHours" maxlength="100" placeholder="e.g. 9 AM – 10 PM, Monday to Sunday"><label style="margin-top:10px">Brands / Menu / Products or services available</label><textarea id="aaShopDetails" rows="3" maxlength="1500" placeholder="Restaurant menu, clothing brands, shoe brands, shop specialties..."></textarea><p class="field-help">An authorized brand badge will be issued by the Admin only after proof verification.</p></div><div id="aaPropertyExtra" class="formgrid hide"><div class="field"><label>Property size / area</label><input id="aaPropertySize" type="number" min="0" step="0.01" placeholder="e.g. 1200"></div><div class="field"><label>Unit</label><select id="aaPropertyUnit"><option>Square Feet</option><option>Square Yard</option><option>Square Meter</option><option>Acre</option><option>Bigha</option><option>Hectare</option></select></div><div class="field"><label>Bedrooms</label><input id="aaBedrooms" type="number" min="0"></div><div class="field"><label>Bathrooms</label><input id="aaBathrooms" type="number" min="0"></div><div class="field"><label>Property type / land details</label><input id="aaPropertyKind" maxlength="100" placeholder="Residential / Commercial / Agricultural"></div><div class="field"><label>Parking / extra details</label><input id="aaPropertyExtraInfo" maxlength="250" placeholder="Parking, floor, facing, amenities"></div></div><div id="aaUsedExtra" class="formgrid hide"><div class="field"><label id="usedBrandLabel">Company / Brand</label><input id="aaUsedBrand" maxlength="80" placeholder="Company / Brand"></div><div class="field"><label>Model</label><input id="aaUsedModel" maxlength="80" placeholder="Model"></div><div class="field" id="usedYearField"><label>Purchase year</label><input id="aaUsedYear" type="number" min="1950" max="2099" placeholder="e.g. 2022"></div><div class="field hide" id="usedKmField"><label>Driven (kilometres)</label><input id="aaUsedKm" type="number" min="0" placeholder="e.g. 45000"></div><div class="field hide" id="usedProcessorField"><label>Processor</label><input id="aaUsedProcessor" maxlength="80" placeholder="Intel Core i5 / Ryzen 5"></div><div class="field hide" id="usedRamField"><label>RAM</label><input id="aaUsedRam" maxlength="30" placeholder="8 GB"></div><div class="field hide" id="usedStorageField"><label>Storage</label><input id="aaUsedStorage" maxlength="40" placeholder="128 GB / 512 GB SSD"></div><div class="field hide" id="usedEngineField"><label>Engine</label><input id="aaUsedEngine" maxlength="50" placeholder="e.g. 1.2L / 1200cc"></div><div class="field hide" id="usedCCField"><label>Engine CC</label><input id="aaUsedCC" type="number" min="0" placeholder="e.g. 150"></div><div class="field hide" id="usedFuelField"><label>Fuel / Power type</label><select id="aaUsedFuel"><option value="">Select</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div><div class="field hide" id="usedTransmissionField"><label>Transmission</label><select id="aaUsedTransmission"><option value="">Select</option><option>Manual</option><option>Automatic</option></select></div><div class="field" id="usedConditionField"><label>Condition</label><select id="aaUsedCondition"><option value="">Select condition</option><option>Like New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs Repair</option></select></div></div><div id="aaServiceExtra" class="formgrid hide"><div class="field"><label>Experience</label><input id="aaExperience" maxlength="80" placeholder="e.g. 5 years"></div><div class="field"><label>Service hours / availability</label><input id="aaAvailability" maxlength="100" placeholder="e.g. 9 AM – 7 PM"></div><div class="field full"><label>How far can you travel for home service?</label><select id="aaServiceRadius"><option value="30">Within 30 km</option><option value="50">Within 50 km</option></select><p class="hint">Add your exact work location above using “Use Current Location”.</p></div></div><div class="field full"><label>Listing price / asking price (local currency)</label><input id="price" type="number" min="0" step="0.01" placeholder="Enter price or charges"></div>`;
+ grid.appendChild(extra);
+ const oldPrice=$('priceField');if(oldPrice)oldPrice.remove();
+ function toggleUsedCategory(){const c=cat.value;const show=(id,on)=>$(id).classList.toggle('hide',!on);const mobile=c==='Old Mobile',laptop=c==='Old Laptop',car=c==='Used Car',bike=c==='Used Bike',vehicle=car||bike;show('usedYearField',true);show('usedKmField',vehicle);show('usedProcessorField',laptop);show('usedRamField',mobile||laptop);show('usedStorageField',mobile||laptop);show('usedEngineField',car);show('usedCCField',bike);show('usedFuelField',vehicle);show('usedTransmissionField',car);show('usedConditionField',!vehicle||mobile||laptop);$('usedBrandLabel').textContent=car?'Vehicle Brand':bike?'Company':laptop?'Company':'Mobile Company / Brand';$('aaUsedBrand').placeholder=car?'e.g. Maruti Suzuki':bike?'e.g. Honda':laptop?'e.g. Dell':'e.g. Samsung';$('aaUsedYear').previousElementSibling.textContent=vehicle?'Year':'Purchase year';$('aaUsedCondition').required=mobile||laptop||(!vehicle&&!['Old Electronics','Old Refrigerator','Old AC','Old Washing Machine','Electric Vehicle','Furniture','Home Appliances','Other'].includes(c));}
+ cat.addEventListener('change',toggleUsedCategory);
+ function toggleFields(){const t=type.value;['ownerField','shopAddressField','providerField','serviceNameField','serviceAddressField'].forEach(id=>$(id).classList.add('hide'));$('aaShopExtra').classList.toggle('hide',t!=='Shop');$('aaPropertyExtra').classList.toggle('hide',t!=='Property');$('aaUsedExtra').classList.toggle('hide',t!=='UsedItem');$('aaServiceExtra').classList.toggle('hide',t!=='Service');$('price').required=t==='UsedItem'||t==='Property';if(t==='Shop'){$('ownerField').classList.remove('hide');$('shopAddressField').classList.remove('hide');$('nameLabel').textContent='Shop / Business Name'}if(t==='Service'){$('providerField').classList.remove('hide');$('serviceNameField').classList.remove('hide');$('serviceAddressField').classList.remove('hide');$('nameLabel').textContent='Service Name / Provider Listing'}if(t==='UsedItem'){$('nameLabel').textContent='Used item name';toggleUsedCategory()}if(t==='Property')$('nameLabel').textContent='Property title / Plot or house title';}
+ toggleFields();
+ // Replace the previous submit handler with four actual listing types.
+ form.onsubmit=async e=>{e.preventDefault();const msg=$('listingMsg'),files=[...aaListingPhotoFiles];if(!db){msg.textContent='Firebase database is unavailable. Check your internet connection and Firebase configuration.';return}if(!user){msg.textContent='Please sign in first.';return}const phone=$('phone').value.trim(),wa=$('whatsapp').value.trim();if(!$('name').value.trim()){msg.textContent='Please enter a listing name.';$('name').focus();return}if(!phone){msg.textContent='A contact number is required.';$('phone').focus();return}if(!$('description').value.trim()){msg.textContent='Please enter the listing description.';$('description').focus();return}if(!$('lcountry').value.trim()||!$('lstate').value.trim()||!$('lcity').value.trim()){msg.textContent='Please enter all three: Country, State, and City.';return}if(!cat.value){msg.textContent='Please select a valid category first.';cat.focus();return}if(files.length>5){msg.textContent='You can upload a maximum of 5 photos.';return}if((type.value==='UsedItem'||type.value==='Property')&&Number($('price').value)<=0){msg.textContent='Please enter a valid price.';return}if(type.value==='Property'&&Number($('aaPropertySize').value)<=0){msg.textContent='Please enter the property size / area.';return}if(type.value==='Service'&&(!Number.isFinite(aaListingLat)||!Number.isFinite(aaListingLng))){msg.textContent='For a service listing, select the work location on the map or use Current Location.';return}
+ const doc={ownerUid:user.uid,type:type.value,category:cat.value,name:$('name').value.trim(),phone,whatsapp:wa,description:$('description').value.trim(),country:$('lcountry').value.trim(),state:$('lstate').value.trim(),city:$('lcity').value.trim(),area:$('area').value.trim(),listingAddress:$('listingAddress').value.trim(),listingLat:aaListingLat,listingLng:aaListingLng,mapUrl:$('mapUrl').value.trim()||(Number.isFinite(aaListingLat)&&Number.isFinite(aaListingLng)?`https://www.google.com/maps?q=${aaListingLat},${aaListingLng}`:''),ownerName:$('ownerName').value.trim(),shopAddress:$('shopAddress').value.trim(),providerName:$('providerName').value.trim(),serviceName:$('serviceName').value.trim(),serviceAddress:$('serviceAddress').value.trim(),price:$('price').value?Number($('price').value):null,currencyCode:currencyForCountry($('lcountry').value),shopDetails:$('aaShopDetails').value.trim(),shopHours:$('aaShopHours').value.trim(),propertySize:$('aaPropertySize').value?Number($('aaPropertySize').value):null,propertyUnit:$('aaPropertyUnit').value,bedrooms:$('aaBedrooms').value?Number($('aaBedrooms').value):null,bathrooms:$('aaBathrooms').value?Number($('aaBathrooms').value):null,propertyKind:$('aaPropertyKind').value.trim(),propertyExtraInfo:$('aaPropertyExtraInfo').value.trim(),usedBrand:$('aaUsedBrand').value.trim(),usedModel:$('aaUsedModel').value.trim(),usedYear:$('aaUsedYear').value?Number($('aaUsedYear').value):null,usedKm:$('aaUsedKm').value?Number($('aaUsedKm').value):null,usedProcessor:$('aaUsedProcessor').value.trim(),usedRam:$('aaUsedRam').value.trim(),usedStorage:$('aaUsedStorage').value.trim(),usedEngine:$('aaUsedEngine').value.trim(),usedCC:$('aaUsedCC').value?Number($('aaUsedCC').value):null,usedFuel:$('aaUsedFuel').value,usedTransmission:$('aaUsedTransmission').value,usedCondition:$('aaUsedCondition').value,experience:$('aaExperience').value.trim(),availability:$('aaAvailability').value.trim(),serviceRadiusKm:type.value==='Service'?Number($('aaServiceRadius').value||30):null,serviceLat:type.value==='Service'?aaListingLat:null,serviceLng:type.value==='Service'?aaListingLng:null,status:'approved',photos:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ try{const submitBtn=form.querySelector('button[type="submit"]');if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Submitting...'}msg.textContent='Uploading photos and saving your listing...';const ref=db.collection('listings').doc();if(files.length){doc.photos=await uploadApnaAreaImages(files,ref.id);doc.imageUrls=doc.photos;doc.imageUrl=doc.photos[0]||''}await ref.set(doc);msg.textContent='Your listing has been published successfully and is now available in Search.';form.reset();aaListingLat=null;aaListingLng=null;setCategories();toggleFields();$('imagePreview').textContent='';if(typeof loadHome==='function')await loadHome();}catch(err){console.error(err);msg.textContent='Could not save listing: '+(err.message||err.code)+' — Check Firebase Rules, your internet connection, and the Cloudinary Upload Preset.'}finally{const submitBtn=form.querySelector('button[type="submit"]');if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Publish Listing'}}};
+ // Detail page: show relevant details and create real service request.
+ window.detail=function(x){
+ if(!x)return;
+ const pics=(x.photos&&x.photos.length?x.photos:(x.imageUrls&&x.imageUrls.length?x.imageUrls:[x.imageUrl].filter(Boolean))).filter(Boolean);
+ const hero=pics[0]||'';const loc=[x.area,x.city,x.state,x.country].filter(Boolean).join(', ');
+ const fact=(label,value)=>value!==undefined&&value!==null&&String(value).trim()!==''?`<div class="profile-fact"><b>${esc(label)}</b><br>${esc(value)}</div>`:'';
+ let specific='';
+ if(x.type==='Service') specific=fact('👤 Professional',x.providerName)+fact('🛠️ Service',x.serviceName||x.category)+fact('📍 Service area',x.serviceAddress)+fact('⭐ Experience',x.experience)+fact('🕒 Availability',x.availability);
+ if(x.type==='Shop') specific=fact('👤 Owner',x.ownerName)+fact('🏪 Business type',x.category)+fact('📍 Shop address',x.shopAddress)+fact('🕒 Business hours',x.shopHours||x.availability)+fact('🏷️ Brands / Menu / Products',x.shopDetails);
+ if(x.type==='UsedItem') specific=fact('🏷️ Company / Brand',x.usedBrand)+fact('Model',x.usedModel)+fact('📅 Purchase year',x.usedYear)+fact('Processor',x.usedProcessor)+fact('RAM',x.usedRam)+fact('Storage',x.usedStorage)+fact('🛣️ Driven',x.usedKm?`${x.usedKm} km`:'')+fact('Engine',x.usedEngine)+fact('Engine CC',x.usedCC)+fact('⛽ Fuel / Power',x.usedFuel)+fact('⚙️ Transmission',x.usedTransmission)+fact('Condition',x.usedCondition);
+ if(x.type==='Property') specific=fact('📐 Property size',x.propertySize?`${x.propertySize} ${x.propertyUnit||''}`:'')+fact('🏡 Property type',x.propertyKind||x.category)+fact('🛏️ Bedrooms',x.bedrooms)+fact('🛁 Bathrooms',x.bathrooms)+fact('ℹ️ Additional details',x.propertyExtraInfo);
+ let html=`<span class="profile-verified">${x.status==='pending'?'✓ Published Listing':'✓ '+esc(typeLabel(x.type))+' • Admin approved'}</span>
+ <div class="profile-hero">${hero?`<img class="profile-cover" src="${esc(hero)}" alt="${esc(x.name)}">`:`<div class="profile-cover" style="display:grid;place-items:center;font-size:76px">${iconFor(x.type)}</div>`}
+ <div class="profile-title-row"><div><h2>${esc(x.name||'Listing')}</h2><div class="profile-sub">${esc(x.category||typeLabel(x.type))} · 📍 ${esc(loc||'Location not provided')}</div></div>${x.price!=null?`<div class="profile-rating">${esc(money(x.price,x.currencyCode))}</div>`:''}</div></div>
+ <div class="profile-actions">${x.status!=="pending"&&x.phone?`<a class="btn blue" href="tel:${esc(x.phone)}">☎ Call Now</a>`:''}${x.status!=="pending"&&x.whatsapp?`<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/${esc(internationalPhone(x.whatsapp,x.country))}">WhatsApp</a>`:''}${x.mapUrl?`<a class="btn outline" target="_blank" rel="noopener" href="${esc(x.mapUrl)}">📍 View on Map</a>`:''}</div>
+ <div class="profile-section"><h3>About / Full Description</h3><p style="line-height:1.7;white-space:pre-wrap">${esc(x.description||'No description added yet.')}</p></div>
+ ${specific?`<div class="profile-section"><h3>${x.type==='Service'?'Professional Details':x.type==='Shop'?'Business Details':x.type==='UsedItem'?'Item / Vehicle Specifications':'Property Details'}</h3><div class="profile-facts">${specific}</div></div>`:''}
+ <div class="profile-section"><h3>📍 Location & Contact</h3><div class="profile-facts">${fact('Full Address',x.listingAddress)}${fact('Area / Locality',x.area)}${fact('City',x.city)}${fact('State / Province',x.state)}${fact('Country',x.country)}${x.status!=="pending"?fact('Phone',x.phone)+fact('WhatsApp',x.whatsapp):'<div class="hint">Contact details are available on this published listing.</div>'}</div>${x.mapUrl?`<a class="btn outline" href="${esc(x.mapUrl)}" target="_blank" rel="noopener">Open Google Maps</a>`:''}</div>
+ ${pics.length?`<div class="profile-section"><h3>📸 Photos & Gallery (${pics.length})</h3><div class="profile-gallery">${pics.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.name)} photo ${i+1}" loading="lazy"></a>`).join('')}</div></div>`:`<div class="profile-section"><h3>📸 Photos</h3><p class="hint">The owner has not uploaded photos yet.</p></div>`}
+ ${x.type==='Service'&&x.status!=='pending'?`<div class="profile-section"><h3>Request this service at your home</h3><div class="field"><label>Your phone number</label><input id="aaReqPhone" required></div><div class="field"><label>Your full address</label><textarea id="aaReqAddress" required></textarea></div><div class="field"><label>Describe the work needed</label><textarea id="aaReqDetails" required></textarea></div><div class="field"><button class="btn outline" type="button" id="aaReqLocation">📍 Use My Current Location</button><span id="aaReqGeoMsg" class="hint">Nearby professionals will be matched using your location.</span></div><button class="btn green" id="aaSendRequest">Send Request to Nearby Professionals</button><p id="aaReqMsg" class="message"></p></div>`:''}`;
+ $('detail').innerHTML=html;page('detailPage');
+ if(x.type==='Service'&&x.status!=='pending'&&$('aaSendRequest')){
+  let aaRequesterLat=null,aaRequesterLng=null;
+  $('aaReqLocation').onclick=()=>{const m=$('aaReqGeoMsg');if(!navigator.geolocation){m.textContent='Location is not supported on this device.';return}m.textContent='Getting your location...';navigator.geolocation.getCurrentPosition(pos=>{aaRequesterLat=pos.coords.latitude;aaRequesterLng=pos.coords.longitude;m.textContent='Your current location is ready.'},()=>{m.textContent='Location permission was not granted. Please allow location access.'},{enableHighAccuracy:true,timeout:12000});};
+  $('aaSendRequest').onclick=async()=>{const m=$('aaReqMsg');if(!user){m.textContent='Please sign in to send a request.';return}if(!db)return;const phone=$('aaReqPhone').value.trim(),address=$('aaReqAddress').value.trim(),details=$('aaReqDetails').value.trim();if(!phone||!address||!details){m.textContent='Please complete all fields.';return}if(!Number.isFinite(aaRequesterLat)||!Number.isFinite(aaRequesterLng)){m.textContent='First tap “Use My Current Location” to add your location.';return}
+   try{m.textContent='Searching for relevant service providers in your area...';const snap=await db.collection('listings').where('status','==','approved').limit(500).get();const rad=(deg)=>deg*Math.PI/180;const distanceKm=(a,b,c,d)=>{const R=6371,dl=rad(c-a),dn=rad(d-b),h=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};const providers=new Map();snap.forEach(doc=>{const p=doc.data();if(p.type!=='Service'||p.status!=='approved'||p.country!==x.country||p.state!==x.state||p.category!==x.category||!p.ownerUid||p.ownerUid===user.uid||!Number.isFinite(p.serviceLat)||!Number.isFinite(p.serviceLng))return;const km=distanceKm(aaRequesterLat,aaRequesterLng,Number(p.serviceLat),Number(p.serviceLng));const radius=[30,50].includes(Number(p.serviceRadiusKm))?Number(p.serviceRadiusKm):30;if(km<=radius&&!providers.has(p.ownerUid))providers.set(p.ownerUid,{id:doc.id,data:p,km});});
+   // Include the selected professional if their listing is eligible and nearby.
+   if(x.ownerUid&&x.ownerUid!==user.uid&&Number.isFinite(x.serviceLat)&&Number.isFinite(x.serviceLng)){const km=distanceKm(aaRequesterLat,aaRequesterLng,Number(x.serviceLat),Number(x.serviceLng)),radius=[30,50].includes(Number(x.serviceRadiusKm))?Number(x.serviceRadiusKm):30;if(km<=radius&&!providers.has(x.ownerUid))providers.set(x.ownerUid,{id:x.id,data:x,km});}
+   if(!providers.size){m.textContent='No service provider for this service was found within 30/50 km of your location with a saved location.';return}const batch=db.batch();let count=0;providers.forEach(p=>{if(count>=450)return;const ref=db.collection('serviceRequests').doc();batch.set(ref,{listingId:p.id,providerUid:p.data.ownerUid,requesterUid:user.uid,requesterName:user.displayName||'',requesterPhone:phone,address,details,status:'pending',country:x.country||'',city:x.city||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});count++});await batch.commit();m.textContent=`Your request has been sent to ${count} relevant nearby service providers. They can view it in My Profile.`;
+   }catch(e){m.textContent='There was a problem sending your request: '+e.message+' (Firestore Rules and a composite index may need to be configured.)'}
+  };
+ }
+ };
+ // Profile shows incoming/outgoing requests for the logged-in user.
+ const profile=$('profilePage');const reqBlock=document.createElement('section');reqBlock.className='admin-block';reqBlock.innerHTML='<h2>My Service Requests</h2><div id="aaMyRequests" class="empty">Login to view requests.</div>';profile.appendChild(reqBlock);
+ const oldProfileClick=$('loginOpen').onclick;$('loginOpen').onclick=async()=>{if(!user){login();return}page("profilePage");reqBlock.classList.remove('hide');loadProfile();setTimeout(loadRequests,150)};
+ async function loadRequests(){reqBlock.classList.remove('hide');const box=$('aaMyRequests');if(!user||!db){box.textContent='Login required';return}try{const [sent,received]=await Promise.all([db.collection('serviceRequests').where('requesterUid','==',user.uid).limit(50).get(),db.collection('serviceRequests').where('providerUid','==',user.uid).limit(50).get()]);const rows=[...sent.docs.map(d=>({id:d.id,...d.data(),direction:'Sent'})),...received.docs.map(d=>({id:d.id,...d.data(),direction:'Received'}))];box.innerHTML=rows.map(r=>`<div class="adminrow"><div><b>${esc(r.direction)} • ${esc(r.status||'pending')}</b><p>${esc(r.details||'')}</p><p>${esc(r.address||'')}</p>${r.direction==='Received'?`<p>Customer: ${esc(r.requesterName||'')} • ${esc(r.requesterPhone||'')}</p>`:''}</div>${r.direction==='Received'&&r.status==='pending'?`<button class="small" data-accept="${esc(r.id)}">Accept</button><button class="small" data-decline="${esc(r.id)}">Decline</button>`:''}</div>`).join('')||'<div class="empty">There are no service requests yet.</div>';box.querySelectorAll('[data-accept],[data-decline]').forEach(b=>b.onclick=async()=>{const status=b.dataset.accept?'accepted':'declined';await db.collection('serviceRequests').doc(b.dataset.accept||b.dataset.decline).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});loadRequests()})}catch(e){box.textContent='Could not load requests: '+e.message}}
+ // Language UI translations for core navigation and headings.
+ const translations={en:{search:'Search',categories:'Explore Categories',shops:'Shops & Businesses',services:'Services',add:'Add Listing',login:'Login / Register',profile:'My Profile',country:'Country',state:'State / Province',city:'City'},hi:{search:'खोजें',categories:'श्रेणियाँ देखें',shops:'दुकानें और व्यवसाय',services:'सेवाएँ',add:'लिस्टिंग जोड़ें',login:'लॉगिन / रजिस्टर',profile:'मेरी प्रोफ़ाइल',country:'देश',state:'राज्य / प्रांत',city:'शहर'},ur:{search:'Search',categories:'Explore Categories',shops:'Shops & Businesses',services:'Services',add:'Add Listing',login:'Login / Register',profile:'My Profile',country:'Country',state:'State / Province',city:'City'}};
+ function applyLanguage(){const lang=$('aaLanguage').value,t=translations[lang]||translations.en;document.documentElement.lang=lang;$('searchBtn').textContent=t.search;$('sellerOpen').textContent='+ '+t.add;$('loginOpen').querySelector('.home-shortcut-label').textContent='My Profile';$('sellerOpen').querySelector('.home-shortcut-label').textContent='Add Listing';if(typeof updateAccountHeader==='function')updateAccountHeader(user);const h=document.querySelector('#categories')?.previousElementSibling?.querySelector('h2');if(h)h.textContent=t.categories;const loc=document.querySelector('.location-title');if(loc)loc.textContent=({en:'📍 Select Your Location',hi:'📍 अपना स्थान चुनें',ur:'📍 Select Your Location'})[lang];const tag=document.querySelector('.tag');if(tag)tag.textContent=({en:'Services • Shops • Used Items • Property',hi:'सेवाएँ • दुकानें • पुराने सामान • प्रॉपर्टी',ur:'Services • Shops • Used Items • Property'})[lang];const names=({en:['Services','Shops & Businesses','Used Items','Property'],hi:['सेवाएँ','दुकानें और व्यवसाय','पुराना सामान','प्रॉपर्टी'],ur:['Services','Shops & Businesses','Used Items','Property']})[lang];document.querySelectorAll('.pillar').forEach((b,i)=>{const icon=b.querySelector('b')?.textContent||'';b.innerHTML='<b>'+icon+'</b>'+names[i]});}
+ $('aaLanguage').value='en';localStorage.setItem('aaLang','en');$('aaLanguage').onchange=()=>{ $('aaLanguage').value='en';localStorage.setItem('aaLang','en');applyLanguage()};
+ function currencyForCountry(c){const map={'India':'INR','United States':'USD','United Kingdom':'GBP','United Arab Emirates':'AED','Saudi Arabia':'SAR','Pakistan':'PKR','Bangladesh':'BDT','Canada':'CAD','Australia':'AUD','Germany':'EUR','France':'EUR','Spain':'EUR','Italy':'EUR'};return map[c]||'USD'}
+ function money(v,code){if(v==null||v==='')return '';const selected=$('aaCurrency')?.value||'auto',cc=selected==='auto'?(code||currencyForCountry($('country')?.value||'India')):selected;try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cc,maximumFractionDigits:2}).format(Number(v))}catch(e){return `${cc} ${v}`}}
+ $('aaCurrency').onchange=()=>{if($('resultCards'))loadHome()};
+ function internationalPhone(p,countryName){let s=String(p||'').replace(/\D/g,'');if(s.startsWith('0'))s=s.slice(1);const cc=({'India':'91','United States':'1','United Kingdom':'44','United Arab Emirates':'971','Saudi Arabia':'966','Pakistan':'92','Bangladesh':'880','Canada':'1','Australia':'61','Germany':'49','France':'33','Italy':'39','Spain':'34','Singapore':'65','Malaysia':'60','South Africa':'27','New Zealand':'64','Japan':'81','South Korea':'82','Turkey':'90','Qatar':'974','Kuwait':'965','Oman':'968','Nepal':'977','Sri Lanka':'94'}[countryName]||'');return cc+s}
+ function typeLabel(t){return ({Service:'Service',Shop:'Shop / Business',UsedItem:'Used Item',Property:'Property',Product:'Used Item'})[t]||t||'Listing'}
+ function iconFor(t){return ({Service:'🛠️',Shop:'🏪',UsedItem:'🚗',Property:'🏡'})[t]||'📌'}
+ function applyLanguageSafe(){try{applyLanguage()}catch(e){}}
+ // Expand location selector for international launch; location lists can be refined from Admin catalog.
+ const globalCountries=['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Pakistan','Bangladesh','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Singapore','Malaysia','South Africa','New Zealand','Japan','South Korea','Turkey','Qatar','Kuwait','Oman','Nepal','Sri Lanka'];
+ $('country').innerHTML='<option value="">Select Country</option>'+globalCountries.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('country').addEventListener('change',()=>{const c=$('country').value;$('aaCurrency').value='auto';loadHome()});
+ document.querySelectorAll('[data-site-nav="buy"]').forEach(b=>b.textContent='🚗 Used Items');
+ const menu=document.querySelector('.site-menu');if(menu){const p=document.createElement('button');p.type='button';p.dataset.siteNav='property';p.textContent='🏡 Property';menu.insertBefore(p,menu.querySelector('[data-site-nav="account"]'));}
+ if(menu){menu.addEventListener('click',e=>{const b=e.target.closest('[data-site-nav]');if(!b)return;const a=b.dataset.siteNav;if(a==='support'){e.preventDefault();e.stopImmediatePropagation();closeSiteMenu();if(!user){login();$('loginMsg').textContent='Support message bhejne ke liye pehle Login karein.'}else page('supportPage');return}if(!['home','search','account','add'].includes(a)){e.preventDefault();e.stopImmediatePropagation();closeSiteMenu();search(({businesses:'Shop',services:'Service',buy:'UsedItem',property:'Property'})[a]||'')}} ,true);}
+ document.querySelectorAll('[data-site-nav="property"]').forEach(b=>b.onclick=()=>{closeSiteMenu();search('Property')});
+ // Correctly route the four homepage pillar buttons.
+ applyLanguageSafe();loadHome();
+})();
+
+</script>
+
+<script>
+// Fallback Google sign-in click handler: ensures the Google button responds
+// even if an earlier page handler was not attached successfully.
+document.addEventListener('click', async function(event) {
+  const button = event.target && event.target.closest ? event.target.closest('#google') : null;
+  if (!button) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const message = document.getElementById('loginMsg');
+  if (!auth) {
+    if (message) message.textContent = 'Firebase is not available yet. Check your internet connection and reload the page.';
+    return;
+  }
+  if (button.dataset.busy === '1') return;
+  button.dataset.busy = '1';
+  button.disabled = true;
+  if (message) message.textContent = 'Starting Google sign-in...';
+  try {
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account', hl: 'en' });
+    // Popup avoids Firebase redirect state being lost in partitioned mobile storage.
+    const signInResult = await auth.signInWithPopup(googleProvider);
+    if (signInResult && signInResult.user) {
+      user = signInResult.user;
+      if (typeof updateAccountHeader === 'function') updateAccountHeader(signInResult.user);
+      const loginModal = document.getElementById('loginModal');
+      if (loginModal) loginModal.classList.remove('show');
+      if (message) message.textContent = 'Google Login successful.';
+    }
+  } catch (error) {
+    console.error('Google sign-in popup:', error);
+    if (message) {
+      if (error.code === 'auth/popup-closed-by-user') message.textContent = 'Google sign-in was closed. Tap Google Login again and select your account.';
+      else if (error.code === 'auth/popup-blocked') message.textContent = 'Your browser blocked the sign-in window. Allow pop-ups for this website and try again.';
+      else message.textContent = 'Google Login Error: ' + (error.code || 'unknown') + ' — ' + (error.message || 'Please try again.');
+    }
+  } finally {
+    button.disabled = false;
+    button.dataset.busy = '0';
+  }
+}, true);
+</script>
+
+<script>
+// Searchable, free-text Country / State / City-Area selectors.
+(function(){
+  const $id=id=>document.getElementById(id);
+  const countries=['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Pakistan','Bangladesh','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Singapore','Malaysia','South Africa','New Zealand','Japan','South Korea','Turkey','Qatar','Kuwait','Oman','Nepal','Sri Lanka'];
+  const states=['Andhra Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Odisha','Punjab','Rajasthan','Tamil Nadu','Telangana','Uttar Pradesh','Uttarakhand','West Bengal'];
+  const cities=['Durg','Bhilai','Raipur','Bilaspur','Jamul','Indore','Bhopal','Ujjain','Jabalpur','Gwalior','Mumbai','Pune','Nagpur','New Delhi','Lucknow','Kanpur','Agra'];
+  function options(id,arr){$id(id).innerHTML=arr.map(v=>'<option value="'+v.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"></option>').join('')}
+  options('countryOptions',countries);options('stateOptions',states);options('cityOptions',cities);
+  function sync(inputId,selectId,kind){
+    const input=$id(inputId),sel=$id(selectId);if(!input||!sel)return;
+    const apply=()=>{
+      const val=input.value.trim();
+      let opt=[...sel.options].find(o=>o.value.toLowerCase()===val.toLowerCase());
+      if(val&&!opt){opt=document.createElement('option');opt.value=val;opt.textContent=val;sel.appendChild(opt)}
+      sel.value=val;
+      if(kind==='country'){
+        const stateInput=$id('stateSearch'),cityInput=$id('citySearch');
+        if(stateInput&&!stateInput.value){$id('state').value='';}
+        if(cityInput&&!cityInput.value){$id('city').value='';}
+        $id('state').disabled=!val;$id('city').disabled=!val;
+      } else if(kind==='state') {$id('city').disabled=!val;}
+      try{localStorage.setItem('apnaAreaCountry',$id('country').value);localStorage.setItem('apnaAreaState',$id('state').value);localStorage.setItem('apnaAreaCity',$id('city').value)}catch(e){}
+      const loc=[ $id('city').value,$id('state').value,$id('country').value ].filter(Boolean).join(', ');
+      if($id('locText'))$id('locText').textContent=loc||'Showing all approved listings';
+      if(typeof window.loadHome==='function')window.loadHome();
+    };
+    input.addEventListener('change',apply);
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply();input.blur()}});
+    input.addEventListener('search',apply);
+  }
+  sync('countrySearch','country','country');sync('stateSearch','state','state');sync('citySearch','city','city');
+  // Restore previously selected location into the visible search boxes.
+  try{const c=localStorage.getItem('apnaAreaCountry')||'',s=localStorage.getItem('apnaAreaState')||'',t=localStorage.getItem('apnaAreaCity')||'';if(c){$id('countrySearch').value=c;$id('country').value=c;$id('state').disabled=false}if(s){$id('stateSearch').value=s;$id('state').value=s;$id('city').disabled=false}if(t){$id('citySearch').value=t;$id('city').value=t}}catch(e){}
+})();
+</script>
+</body></html>
