@@ -1,0 +1,9 @@
+{
+  "appId": "com.apnaarea.marketplace",
+  "appName": "Apna Area",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
