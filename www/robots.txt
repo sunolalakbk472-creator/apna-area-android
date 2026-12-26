@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jade-empanada-dd06ac.netlify.app/sitemap.xml
