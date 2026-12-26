@@ -1,0 +1,19 @@
+{
+  "appId": "com.apnaarea.marketplace",
+  "appName": "Apna Area",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": [
+        "google.com",
+        "phone"
+      ],
+      "skipNativeAuth": false
+    }
+  }
+}
